@@ -62,7 +62,8 @@ body:before{content:"";position:fixed;inset:0 0 auto;height:290px;background:lin
   .replanBox{margin:12px 0;padding:14px;border:1px solid #ffd0d6;border-radius:15px;background:#fff6f7}.replanBox h4{margin:0 0 6px;color:#9d3240}.replanBox p{margin:5px 0;color:#536d80}.replanActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.replanBadge{display:inline-flex;padding:4px 8px;border-radius:99px;background:#fdebee;color:#9d3240;font-size:10px;font-weight:900;letter-spacing:.4px}.replannedActivity{border-color:#f2b9c1!important;background:#fff8f9!important}.replannedActivity b:before{content:"↪ ";color:#d6455d}.alternativeBox.accepted{border-color:#20b879;background:#effbf6}.alternativeBox.accepted .alternativeOriginal{display:none}
 
   .trainingHero{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:15px;margin:10px 0 14px;border:1px solid #d6e2ea}.foodIntro{margin:2px 0 10px;color:#597387;font-size:12px}
-</style></head><body>
+</style></head><body><button id="sbLogout" type="button" style="position:fixed;right:12px;top:12px;z-index:9000;padding:8px 12px;border:1px solid #475569;border-radius:10px;background:#111827;color:#fff;font-weight:700;display:none">Uitloggen</button>
+
 <div id="supabaseAuth" style="position:fixed;z-index:9999;inset:0;background:#0b1220;color:#fff;display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif">
   <div style="width:min(420px,100%);background:#111827;border:1px solid #334155;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0008">
     <h2 style="margin:0 0 8px">Road to Sub 40</h2>
@@ -160,7 +161,7 @@ function testSecs(v){if(!v)return 0;let p=v.split(':').map(Number);return p.leng
 function testPace(v,km){let sec=testSecs(v);if(!sec)return '–';let p=Math.round(sec/km),m=Math.floor(p/60),s=String(p%60).padStart(2,'0');return `${m}:${s}/km`}
 function renderTests(){if(!document.querySelector('#testPanel'))return;testPanel.innerHTML=TEST_MOMENTS.map(t=>{let v=get(`test-${t.week}`,{time:'',note:''});return `<div class="testMoment"><span class="pill">week ${t.week}</span><div class="testDistance">${t.km} kilometer</div><b>${t.label}</b><p class="hint">Volledige inspanning. Noteer je nettotijd; het tempo wordt automatisch berekend.</p><div class="testMomentGrid"><label>Tijd (mm:ss)<input id="testtime-${t.week}" inputmode="numeric" placeholder="bijv. 11:45" value="${esc(v.time)}"></label><label>Notitie<input id="testnote-${t.week}" placeholder="parcours, weer, gevoel…" value="${esc(v.note)}"></label></div>${v.time?`<div class="savedTest">✓ ${esc(v.time)} · gemiddeld ${testPace(v.time,t.km)}</div>`:''}<button class="primary" style="margin-top:9px" onclick="saveTest(${t.week})">Meetmoment opslaan</button></div>`}).join('')}
 function saveTest(w){let t=TEST_MOMENTS.find(x=>x.week===w),time=document.querySelector(`#testtime-${w}`).value.trim(),note=document.querySelector(`#testnote-${w}`).value.trim();if(time&&!/^\d{1,2}:\d{2}$/.test(time))return alert('Gebruik tijd als mm:ss, bijvoorbeeld 11:45.');set(`test-${w}`,{time,note});renderTests()}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#'+b.dataset.tab).classList.add('active')});document.querySelector('.weekSelect').onchange=e=>{set('uiWeek',+e.target.value);renderTraining()};foodWeek.onchange=foodDay.onchange=renderFood;progressWeek.onchange=progressDay.onchange=renderProgress;renderTraining();renderFood();renderProgress();renderTests();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=16'));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#'+b.dataset.tab).classList.add('active')});document.querySelector('.weekSelect').addEventListener('change',e=>{set('uiWeek',+e.target.value);renderTraining()});foodWeek.onchange=foodDay.onchange=renderFood;progressWeek.onchange=progressDay.onchange=renderProgress;renderTraining();renderFood();renderProgress();renderTests();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=16'));
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script>
@@ -168,10 +169,12 @@ window.addEventListener('load', async () => {
   const authBox = document.getElementById('supabaseAuth');
   const status = document.getElementById('sbStatus');
   const login = document.getElementById('sbLogin');
+  const logout = document.getElementById('sbLogout');
   async function refreshAuth(){
     const result = await window.roadToSub40Supabase.getSession();
     const session = result?.data?.session;
     authBox.style.display = session ? 'none' : 'flex';
+    if (logout) logout.style.display = session ? 'block' : 'none';
     if (session) console.log('Road to Sub 40: Supabase login actief', session.user.id);
   }
   login.addEventListener('click', async () => {
@@ -186,6 +189,7 @@ window.addEventListener('load', async () => {
     await refreshAuth();
   });
   document.getElementById('sbPassword').addEventListener('keydown', e => { if(e.key === 'Enter') login.click(); });
+  if (logout) logout.addEventListener('click', async () => { await window.roadToSub40Supabase.signOut(); sessionStorage.clear(); location.reload(); });
   await refreshAuth();
 });
 </script>
