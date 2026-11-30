@@ -1,0 +1,1 @@
+Upload alle bestanden uit deze map naar de hoofdmap van je GitHub-repository. Kies Replace/Commit changes. Open daarna de app en ververs een keer. Bestaande lokale invoer blijft behouden.
