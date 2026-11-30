@@ -1,0 +1,9 @@
+ROAD TO 10K V14
+
+Wijzigingen:
+- Als er geen geldige dag is om de tempoloop naartoe te verplaatsen, wordt het hele verplaatsblok niet getoond.
+- De tempoloop kan nu naar maandag t/m zondag worden verplaatst.
+- Beperkingen blijven: nooit terug in de tijd en nooit naar een dag waarop al een tempoloop staat, ook niet als die tempoloop de tweede training van die dag is.
+- Kracht, thuis training, plyometrisch, duurloop en andere niet-tempoactiviteiten mogen gewoon blijven staan; de tempoloop wordt daar bovenop gepland.
+- Als een tempoloop al verplaatst is, blijft het blok zichtbaar zodat de verplaatsing kan worden hersteld.
+- Cache V32.
