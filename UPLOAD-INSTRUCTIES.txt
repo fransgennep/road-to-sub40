@@ -1,1 +1,1 @@
-Upload alle bestanden uit deze map naar de hoofdmap van je GitHub-repository. Kies Replace/Commit changes. Open daarna de app en ververs een keer. Bestaande lokale invoer blijft behouden.
+Versie 15. Upload alle bestanden naar de hoofdmap van je GitHub-repository en kies Commit changes. De gekozen alternatieve training vervangt daarna de standaardweergave. Bij Niet uitgevoerd verschijnt Herplannen. Bestaande lokale invoer blijft behouden.
