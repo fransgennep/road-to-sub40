@@ -1,0 +1,12 @@
+ROAD TO 10K V7 - UI EN VOORTGANG
+
+Upload en vervang alle bestanden uit deze ZIP in GitHub.
+
+Aangepast:
+- Alle 7 dagknoppen hebben in elke week exact dezelfde vaste hoogte. Lange tekst wordt maximaal drie regels.
+- Opgeslagen extra activiteiten hebben een lichte achtergrond en donkere, goed leesbare tekst.
+- De geselecteerde dag heeft een heldergroene rand, groene achtergrond, schaduw en lichte verhoging. Alleen de werkelijk geselecteerde dag licht op.
+- 84 motivatiespreuken: voor iedere dag in iedere week een andere spreuk.
+- Thuis training toont 5 oefeningen in plaats van 3.
+- Voortgang is één tabel voor week 1 t/m 12, met één gewicht per week. VO2 max en klachten zijn verwijderd. Bestaande gewichten uit de oude dagregistratie worden waar mogelijk automatisch getoond.
+- Cacheversie verhoogd naar V25.
