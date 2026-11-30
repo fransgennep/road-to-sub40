@@ -1,1 +1,1 @@
-Versie 15. Upload alle bestanden naar de hoofdmap van je GitHub-repository en kies Commit changes. De gekozen alternatieve training vervangt daarna de standaardweergave. Bij Niet uitgevoerd verschijnt Herplannen. Bestaande lokale invoer blijft behouden.
+Versie 16. Upload alle bestanden naar de hoofdmap van je GitHub-repository en kies Commit changes. Het schema bevat 12 weken, een rustigere tempo-opbouw en uitsluitend een avondsuggestie met bijpassende afbeelding. Bestaande lokale invoer blijft behouden.
