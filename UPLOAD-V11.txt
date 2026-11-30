@@ -1,0 +1,11 @@
+ROAD TO 10K V11
+
+Nieuw:
+- Voeding heeft 14 verschillende avondmaaltijden: 7 in menuweek 1 en 7 andere in menuweek 2. Daarna herhaalt de tweewekelijkse cyclus.
+- Elk gerecht bevat hoeveelheden voor 2 personen en een kort recept.
+- De snelle tempoloop kan direct naar maandag t/m zaterdag van dezelfde week worden verplaatst, behalve naar een dag waarop al een tempoloop staat. Zondag is nooit beschikbaar.
+- De verplaatste tempoloop mag bovenop kracht, thuis training of een andere loop staan.
+- De succesrate blijft de tempoloop als dezelfde training tellen via het oorspronkelijke resultaatrecord. Daardoor blijft 100% mogelijk na verplaatsen.
+- Cache V29.
+
+Upload en vervang alle bestanden uit deze ZIP.
