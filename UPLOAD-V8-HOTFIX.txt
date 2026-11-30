@@ -1,0 +1,7 @@
+ROAD TO 10K V8 - HOTFIX
+
+De trainingen verdwenen doordat de nieuwe voortgangspagina geen progressWeek-element meer heeft, terwijl de opstartcode dat verwijderde element nog probeerde te vullen. Daardoor stopte JavaScript voordat renderTraining() werd uitgevoerd.
+
+Deze versie verwijdert die oude verwijzing en verhoogt de cache naar V26. Alle verbeteringen van V7 blijven behouden.
+
+Upload en vervang alle bestanden uit deze ZIP in GitHub.
