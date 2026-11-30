@@ -1,0 +1,11 @@
+ROAD TO 10K V12
+
+Nieuw:
+- Startdatum is verplicht in Profiel en wordt per gebruiker opgeslagen.
+- Elk trainingsvak toont de kalenderdatum die bij week/dag hoort.
+- Tempoloop kan alleen naar vandaag of een toekomstige trainingsdag in dezelfde week worden verplaatst; nooit terug in de tijd en nog steeds nooit naar zondag.
+- Nieuwe voorkeursdag: Plyometrisch.
+- Een plyometrische dag toont 4 oefeningen met afbeeldingen. De app roteert door 8 oefeningen om herhaling te beperken: side skaters, side-to-side hops, lunge jumps, pogo jumps, 2/20 side hops, single-leg lateral bounds, squat jumps en low hurdle hops.
+- Cache V30.
+
+Upload en vervang alle bestanden uit deze ZIP.
