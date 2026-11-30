@@ -1,0 +1,9 @@
+ROAD TO 10K V6 - PROFIEL
+
+Upload en vervang alle bestanden uit deze ZIP in GitHub.
+
+Gewijzigd:
+- De losse knop Wachtwoord is verwijderd van de hoofdpagina.
+- Profiel begint nu met Naam (optioneel), daarna het e-mailadres van de ingelogde Supabase-gebruiker. Dit veld is alleen-lezen.
+- Direct daaronder staat Wachtwoord wijzigen.
+- Daarna volgen de bestaande velden: loop/titel, 10 km PR, 10 km-doel en voorkeursdagen.
