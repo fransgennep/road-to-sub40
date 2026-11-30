@@ -1,0 +1,10 @@
+ROAD TO 10K V13
+
+Opgelost/nieuw:
+- Datum staat nu expliciet in elk dagvak direct onder MA/DI/WO/etc. en de detailkaart toont een uitgebreidere datum.
+- Profiel heeft per dag een hoofdtraining plus optioneel een tweede training. Bijvoorbeeld zaterdag: Duurloop + Plyometrisch.
+- Beide activiteiten zijn apart afvinkbaar en tellen afzonderlijk mee in de succesrate.
+- Thuis- en plyometrische oefenblokken verschijnen ook wanneer ze de tweede activiteit van die dag zijn.
+- Cache V31.
+
+Upload en vervang alle bestanden uit deze ZIP.
