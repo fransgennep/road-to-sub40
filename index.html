@@ -62,19 +62,7 @@ body:before{content:"";position:fixed;inset:0 0 auto;height:290px;background:lin
   .replanBox{margin:12px 0;padding:14px;border:1px solid #ffd0d6;border-radius:15px;background:#fff6f7}.replanBox h4{margin:0 0 6px;color:#9d3240}.replanBox p{margin:5px 0;color:#536d80}.replanActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.replanBadge{display:inline-flex;padding:4px 8px;border-radius:99px;background:#fdebee;color:#9d3240;font-size:10px;font-weight:900;letter-spacing:.4px}.replannedActivity{border-color:#f2b9c1!important;background:#fff8f9!important}.replannedActivity b:before{content:"↪ ";color:#d6455d}.alternativeBox.accepted{border-color:#20b879;background:#effbf6}.alternativeBox.accepted .alternativeOriginal{display:none}
 
   .trainingHero{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:15px;margin:10px 0 14px;border:1px solid #d6e2ea}.foodIntro{margin:2px 0 10px;color:#597387;font-size:12px}
-</style></head><body><button id="sbLogout" type="button" style="position:fixed;right:12px;top:12px;z-index:9000;padding:8px 12px;border:1px solid #475569;border-radius:10px;background:#111827;color:#fff;font-weight:700;display:none">Uitloggen</button>
-
-<div id="supabaseAuth" style="position:fixed;z-index:9999;inset:0;background:#0b1220;color:#fff;display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif">
-  <div style="width:min(420px,100%);background:#111827;border:1px solid #334155;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0008">
-    <h2 style="margin:0 0 8px">Road to Sub 40</h2>
-    <p style="margin:0 0 18px;color:#cbd5e1">Log in om je gegevens op al je apparaten te gebruiken.</p>
-    <input id="sbEmail" type="email" placeholder="E-mailadres" autocomplete="email" style="box-sizing:border-box;width:100%;padding:12px;margin:0 0 10px;border-radius:10px;border:1px solid #475569">
-    <input id="sbPassword" type="password" placeholder="Wachtwoord" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;margin:0 0 12px;border-radius:10px;border:1px solid #475569">
-    <button id="sbLogin" style="width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#052e16;font-weight:800">Inloggen</button>
-    <div id="sbStatus" style="margin-top:12px;color:#fca5a5;font-size:14px"></div>
-  </div>
-</div>
-<main class="app"><header><div class="green" style="font-size:12px;font-weight:900;letter-spacing:1.5px">12-WEEK CHALLENGE</div><h1>ROAD TO <span class="green">SUB 40</span></h1><div class="muted">Training, kracht, voeding en herstel in één logboek</div></header><section class="hero"><div class="stats"><div><b>42:20</b><small>PR</small></div><div><b>39:59</b><small>DOEL</small></div><div><b>3:59</b><small>PER KM</small></div></div></section><nav class="tabs"><button class="active" data-tab="training">Training</button><button data-tab="food">Voeding</button><button data-tab="tests">Meetmomenten</button><button data-tab="progress">Voortgang</button></nav>
+</style></head><body><button id="sbLogout" type="button" style="position:fixed;right:12px;top:12px;z-index:9000;padding:8px 12px;border:1px solid #475569;border-radius:10px;background:#111827;color:#fff;font-weight:700;display:none">Uitloggen</button><div id="supabaseAuth" style="position:fixed;z-index:9999;inset:0;background:#0b1220;color:#fff;display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif"><div style="width:min(420px,100%);background:#111827;border:1px solid #334155;border-radius:18px;padding:24px"><h2>Road to 10K</h2><p>Log in om je eigen schema en gegevens te laden.</p><input id="sbEmail" type="email" placeholder="E-mailadres" autocomplete="email" style="margin-bottom:10px"><input id="sbPassword" type="password" placeholder="Wachtwoord" autocomplete="current-password" style="margin-bottom:12px"><button id="sbLogin" class="primary" style="width:100%">Inloggen</button><div id="sbStatus" style="margin-top:12px;color:#fca5a5"></div></div></div><main class="app"><header><div class="green" style="font-size:12px;font-weight:900;letter-spacing:1.5px">12-WEEK CHALLENGE</div><h1>ROAD TO <span class="green">SUB 40</span></h1><div class="muted">Training, kracht, voeding en herstel in één logboek</div></header><section class="hero"><div class="stats"><div><b>42:20</b><small>PR</small></div><div><b id="goalTimeDisplay">39:59</b><small>DOEL</small></div><div><b id="goalPaceDisplay">3:59</b><small>PER KM</small></div></div><div class="field" style="margin-top:14px"><label>Mijn 10 km-doeltijd (mm:ss)</label><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="goalTimeInput" inputmode="numeric" placeholder="bijv. 39:59"><button class="primary" onclick="saveGoalTime()">Doel opslaan</button></div><div id="goalSaved" class="saved"></div></div></section><nav class="tabs"><button class="active" data-tab="training">Training</button><button data-tab="food">Voeding</button><button data-tab="tests">Meetmomenten</button><button data-tab="progress">Voortgang</button></nav>
 <section id="training" class="view active"><div class="bar"><button onclick="stepWeek(-1)">‹</button><select class="weekSelect"></select><button onclick="stepWeek(1)">›</button></div><div id="trainingDays"></div></section>
 <section id="food" class="view"><div class="bar"><button onclick="stepFoodWeek(-1)">‹</button><select id="foodWeek"></select><button onclick="stepFoodWeek(1)">›</button></div><div class="bar"><select id="foodDay"></select></div><div id="foodPanel"></div></section>
 <section id="tests" class="view"><article class="card"><div class="dayhead"><h3>⏱️ Meetmomenten</h3><span class="pill">3 tests</span></div><p class="hint">Deze tests zijn extra meetmomenten en veranderen je vaste weekschema niet.</p><div id="testPanel"></div></article></section><section id="progress" class="view"><div class="bar"><button onclick="stepProgressWeek(-1)">‹</button><select id="progressWeek"></select><button onclick="stepProgressWeek(1)">›</button></div><div class="bar"><select id="progressDay"></select></div><div id="progressPanel"></div></section><div class="foot">Gegevens worden alleen lokaal op dit apparaat opgeslagen.</div></main><script>
@@ -90,9 +78,17 @@ const FOOD=[
 [['Avondeten','Ovenforel met krieltjes en boontjes',['forel 170 g','krieltjes 350 g','sperziebonen','citroen','dille']]],
 [['Avondeten','Milde kipcurry met witte rijst',['witte rijst 110 g','kip 170 g','wortel','doperwten','paprika']]],
 [['Avondeten','Kalkoengehaktballetjes met couscous',['kalkoengehakt 170 g','couscous 100 g','tomatensaus','courgette','paprika']]]];
-const get=(k,f)=>{try{let v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch{return f}},set=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function plan(w){return [['Kracht'],['8 km rustig'],[Q[w-1]],['Kracht'],['Rust of optioneel 5–7 km rustig'],[L[w-1]],['Rust / herstel']]}function fillWeeks(sel){for(let i=1;i<=12;i++)sel.add(new Option('Week '+i,i))}document.querySelectorAll('.weekSelect').forEach(fillWeeks);fillWeeks(foodWeek);fillWeeks(progressWeek);D.forEach((x,i)=>{foodDay.add(new Option(x,i));progressDay.add(new Option(x,i))});document.querySelector('.weekSelect').value=get('uiWeek',1);
-function stepWeek(n){let s=document.querySelector('.weekSelect');s.value=Math.max(1,Math.min(12,+s.value+n));s.onchange()}function stepFoodWeek(n){foodWeek.value=Math.max(1,Math.min(12,+foodWeek.value+n));renderFood()}function stepProgressWeek(n){progressWeek.value=Math.max(1,Math.min(12,+progressWeek.value+n));renderProgress()}
+const get=(k,f)=>{try{let v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch{return f}},set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function parseClock(v){let m=String(v||'').trim().match(/^(\d{1,2}):(\d{2})$/);if(!m)return 0;let sec=+m[1]*60+ +m[2];return +m[2]<60?sec:0}
+function clock(sec){sec=Math.max(1,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function goalSeconds(){return parseClock(get('goal10k','39:59'))||2399}
+function goalPaceSeconds(){return goalSeconds()/10}
+function adaptiveQuality(w){let original=Q[w-1],delta=goalPaceSeconds()-239.9;return original.replace(/(\d):(\d{2})/g,(x,m,ss)=>clock((+m*60+ +ss)+delta))}
+function refreshGoal(){let t=get('goal10k','39:59');goalTimeDisplay.textContent=t;goalPaceDisplay.textContent=clock(goalPaceSeconds());goalTimeInput.value=t}
+function saveGoalTime(){let v=goalTimeInput.value.trim();let sec=parseClock(v);if(!sec||sec<1500||sec>5400)return alert('Vul een geldige 10 km-doeltijd in tussen 25:00 en 90:00.');set('goal10k',v);refreshGoal();renderTraining();goalSaved.textContent='✓ Doel en tempotrainingen aangepast'}
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function plan(w){return [['Kracht'],['8 km rustig'],[adaptiveQuality(w)],['Kracht'],['Rust of optioneel 5–7 km rustig'],[L[w-1]],['Rust / herstel']]}function fillWeeks(sel){for(let i=1;i<=12;i++)sel.add(new Option('Week '+i,i))}document.querySelectorAll('.weekSelect').forEach(fillWeeks);fillWeeks(foodWeek);fillWeeks(progressWeek);D.forEach((x,i)=>{foodDay.add(new Option(x,i));progressDay.add(new Option(x,i))});document.querySelector('.weekSelect').value=get('uiWeek',1);
+function stepWeek(n){let el=document.querySelector('.weekSelect');el.value=Math.max(1,Math.min(12,+el.value+n));set('uiWeek',+el.value);selectedDay=0;renderTraining()}function stepFoodWeek(n){foodWeek.value=Math.max(1,Math.min(12,+foodWeek.value+n));renderFood()}function stepProgressWeek(n){progressWeek.value=Math.max(1,Math.min(12,+progressWeek.value+n));renderProgress()}
 let selectedDay=0;
 const SUG={0:[
   {name:'Squat',sets:'3 × 6–8',type:'Kracht',focus:'Benen, bilspieren en rompstabiliteit',img:'exercise-squat.jpg',how:'Zet je voeten ongeveer op schouderbreedte. Duw je heupen naar achteren en zak gecontroleerd alsof je op een stoel gaat zitten. Kom krachtig maar beheerst omhoog.',tips:['Houd je borst trots en je rug neutraal','Knieën volgen de richting van je tenen','Stop voordat je techniek minder wordt']},
@@ -161,38 +157,7 @@ function testSecs(v){if(!v)return 0;let p=v.split(':').map(Number);return p.leng
 function testPace(v,km){let sec=testSecs(v);if(!sec)return '–';let p=Math.round(sec/km),m=Math.floor(p/60),s=String(p%60).padStart(2,'0');return `${m}:${s}/km`}
 function renderTests(){if(!document.querySelector('#testPanel'))return;testPanel.innerHTML=TEST_MOMENTS.map(t=>{let v=get(`test-${t.week}`,{time:'',note:''});return `<div class="testMoment"><span class="pill">week ${t.week}</span><div class="testDistance">${t.km} kilometer</div><b>${t.label}</b><p class="hint">Volledige inspanning. Noteer je nettotijd; het tempo wordt automatisch berekend.</p><div class="testMomentGrid"><label>Tijd (mm:ss)<input id="testtime-${t.week}" inputmode="numeric" placeholder="bijv. 11:45" value="${esc(v.time)}"></label><label>Notitie<input id="testnote-${t.week}" placeholder="parcours, weer, gevoel…" value="${esc(v.note)}"></label></div>${v.time?`<div class="savedTest">✓ ${esc(v.time)} · gemiddeld ${testPace(v.time,t.km)}</div>`:''}<button class="primary" style="margin-top:9px" onclick="saveTest(${t.week})">Meetmoment opslaan</button></div>`}).join('')}
 function saveTest(w){let t=TEST_MOMENTS.find(x=>x.week===w),time=document.querySelector(`#testtime-${w}`).value.trim(),note=document.querySelector(`#testnote-${w}`).value.trim();if(time&&!/^\d{1,2}:\d{2}$/.test(time))return alert('Gebruik tijd als mm:ss, bijvoorbeeld 11:45.');set(`test-${w}`,{time,note});renderTests()}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#'+b.dataset.tab).classList.add('active')});document.querySelector('.weekSelect').addEventListener('change',e=>{set('uiWeek',+e.target.value);renderTraining()});foodWeek.onchange=foodDay.onchange=renderFood;progressWeek.onchange=progressDay.onchange=renderProgress;renderTraining();renderFood();renderProgress();renderTests();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=16'));
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script>
-window.addEventListener('load', async () => {
-  const authBox = document.getElementById('supabaseAuth');
-  const status = document.getElementById('sbStatus');
-  const login = document.getElementById('sbLogin');
-  const logout = document.getElementById('sbLogout');
-  async function refreshAuth(){
-    const result = await window.roadToSub40Supabase.getSession();
-    const session = result?.data?.session;
-    authBox.style.display = session ? 'none' : 'flex';
-    if (logout) logout.style.display = session ? 'block' : 'none';
-    if (session) console.log('Road to Sub 40: Supabase login actief', session.user.id);
-  }
-  login.addEventListener('click', async () => {
-    status.textContent = 'Bezig met inloggen...';
-    login.disabled = true;
-    const email = document.getElementById('sbEmail').value.trim();
-    const password = document.getElementById('sbPassword').value;
-    const { error } = await window.roadToSub40Supabase.signIn(email, password);
-    login.disabled = false;
-    if (error) { status.textContent = 'Inloggen mislukt: ' + error.message; return; }
-    status.textContent = '';
-    await refreshAuth();
-  });
-  document.getElementById('sbPassword').addEventListener('keydown', e => { if(e.key === 'Enter') login.click(); });
-  if (logout) logout.addEventListener('click', async () => { await window.roadToSub40Supabase.signOut(); sessionStorage.clear(); location.reload(); });
-  await refreshAuth();
-});
-</script>
-
-<script src="supabase-sync.js"></script>
-</body></html>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#'+b.dataset.tab).classList.add('active')});document.querySelector('.weekSelect').addEventListener('change',e=>{set('uiWeek',+e.target.value);selectedDay=0;renderTraining()});foodWeek.onchange=foodDay.onchange=renderFood;progressWeek.onchange=progressDay.onchange=renderProgress;refreshGoal();renderTraining();renderFood();renderProgress();renderTests();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=18'));
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+window.addEventListener('load',async()=>{const box=document.getElementById('supabaseAuth'),login=document.getElementById('sbLogin'),logout=document.getElementById('sbLogout'),status=document.getElementById('sbStatus');async function refresh(){const r=await window.roadToSub40Supabase.getSession(),session=r?.data?.session;box.style.display=session?'none':'flex';logout.style.display=session?'block':'none'}login.onclick=async()=>{status.textContent='Bezig met inloggen...';const {error}=await window.roadToSub40Supabase.signIn(sbEmail.value.trim(),sbPassword.value);status.textContent=error?'Inloggen mislukt: '+error.message:'';if(!error)await refresh()};sbPassword.addEventListener('keydown',e=>{if(e.key==='Enter')login.click()});logout.onclick=async()=>{await window.roadToSub40Supabase.signOut();localStorage.clear();sessionStorage.clear();location.reload()};await refresh()});
+</script><script src="supabase-sync.js"></script></body></html>
