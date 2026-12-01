@@ -32,3 +32,6 @@
 .pg-actions{display:flex;gap:9px;flex-wrap:wrap}
 #pgCancel{background:#eaf2f7!important;color:#275673!important}
 @media(max-width:650px){.pg-card{padding-bottom:36px}.pg-actions{position:sticky;bottom:0;background:#f8fbfd;padding:10px 0;z-index:2}.pg-actions button{width:100%}}
+
+/* V19: profile button is hidden while profile modal is open */
+.pg-modal ~ #profileBtn{display:none!important}
