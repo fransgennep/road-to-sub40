@@ -11,3 +11,10 @@
 .dayDetail,.card,.activity{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
 .dayDetail .trainingHero{display:block!important;width:calc(100% - 2px)!important;max-width:calc(100% - 2px)!important;height:auto!important;margin:10px 1px 14px!important;box-sizing:border-box!important;object-fit:contain!important;object-position:center!important;background:#eef4f8;border-radius:14px!important}
 @media(max-width:600px){.app{overflow-x:hidden}.dayDetail .trainingHero{aspect-ratio:auto!important;max-height:210px!important;object-fit:contain!important}.activity{width:100%!important}}
+
+/* V11: image belongs to each activity, not to the whole day. Pixel-safe. */
+.activity{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;align-items:start!important;width:100%!important;max-width:100%!important;overflow:hidden!important}
+.activityText{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;width:100%;min-width:0}
+.activityText .details{grid-column:1/-1}
+.activityThumb{display:block;width:96px!important;max-width:96px!important;height:70px!important;object-fit:contain!important;object-position:center!important;border-radius:10px;background:#eef4f8;justify-self:end;box-sizing:border-box}
+@media(max-width:430px){.activityText{grid-template-columns:minmax(0,1fr) 72px;gap:7px}.activityThumb{width:72px!important;max-width:72px!important;height:58px!important;border-radius:8px}}
