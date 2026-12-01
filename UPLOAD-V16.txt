@@ -1,0 +1,10 @@
+ROAD TO SUB 40 V16
+- Dagknoppen tonen alleen trainingssymbolen, geen oefeningstekst.
+- Thuis: 🏠
+- Tempo/interval: 🏃💨
+- Rust: 🍃
+- Kracht: 🏋️
+- Duurloop/rustige loop: 🚶
+- Plyometrisch: 🤸
+- Twee trainingen worden getoond als symbool + symbool.
+- Cache V34.
