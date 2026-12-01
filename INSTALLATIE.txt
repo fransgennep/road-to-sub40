@@ -1,0 +1,27 @@
+ROAD TO SUB 40 - FLEXIBELE DOELEN PATCH
+
+1. Upload deze bestanden naar de hoofdmap van je GitHub-repository:
+   - goal-engine.js
+   - flexible-goals-ui.js
+   - flexible-goals.css
+
+2. Voeg vlak voor </head> in index.html toe:
+   <link rel="stylesheet" href="flexible-goals.css?v=1">
+
+3. Voeg vlak voor </body> toe, in deze volgorde:
+   <script src="goal-engine.js?v=1"></script>
+   <script src="flexible-goals-ui.js?v=1"></script>
+
+4. Verhoog in sw.js de cacheversie, verwijder eventueel de oude app-cache en voeg de drie nieuwe bestanden aan de precachelijst toe.
+
+Resultaat:
+- Doel zonder tempo, bijvoorbeeld 55 km trail finishen
+- Doel met afstand + tempo
+- 3 t/m 6 loopdagen, 6 t/m 30 weken
+- Volume-, herstel- en taperweken
+- Trail/heuveltraining en back-to-back training voor ultra
+- Lokale opslag; bestaande data blijft onaangetast
+- Lokale voedingsbasis en AI-prompt
+
+Belangrijk:
+De generator is richtinggevend, geen medisch advies. Valideer hoge belasting en lange ultra-opbouw met een bevoegde coach of sportarts. Zet nooit een AI API-key rechtstreeks in browsercode. Gebruik daarvoor bijvoorbeeld een Supabase Edge Function.
