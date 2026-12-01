@@ -1,6 +1,0 @@
-ROAD TO SUB 40 V15
-Wijzigingen:
-- Dagblokken gebruiken iconen die overeenkomen met de trainingstypen uit Profiel.
-- Bij twee trainingen op dezelfde dag worden beide trainingstypen en beide iconen in het dagblok getoond.
-- Extra ruimte toegevoegd tussen Zondag en de groene knop Profiel opslaan en schema maken.
-- Service-worker cache verhoogd naar V33.
