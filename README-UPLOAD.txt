@@ -1,25 +1,22 @@
-ROAD TO SUB 40 - FLEXIBELE DOELEN V3
+ROAD TO SUB 40 V4 - PROFIELINTEGRATIE
 
-Upload deze 5 bestanden naar de root van de GitHub repository:
-1. index.html (vervang bestaand bestand)
-2. activity-library.js
-3. goal-engine.js
-4. flexible-goals-ui.js
-5. flexible-goals.css
+Upload deze 4 bestanden naar de root van de GitHub repository:
+- index.html (vervang bestaand)
+- activity-library.js
+- flex-profile.js
+- flex-profile.css
 
-Commit daarna de wijzigingen.
+Commit alle bestanden samen.
 
-Nieuwe functies:
-- Doel 'Fitter worden' zonder afstand en tijd
-- Doel afstand uitlopen
-- Doel afstand + doeltempo
+Resultaat:
+- Geen zwevende knop meer
+- Nieuw tabblad Profiel
+- Doelen: fitter worden, afstand uitlopen, afstand + doeltempo
 - Maximaal twee activiteiten per dag
-- Generator gebruikt alleen gekozen activiteitscategorieën
-- Kracht toont precies 3 oefeningen met afbeeldingen
-- Plyometrie toont precies 4 oefeningen met afbeeldingen
+- 'Schema genereren en activeren' vult het normale tabblad Training
+- Bestaand visueel kaartformat blijft behouden
+- Kracht: 3 oefeningen met afbeeldingen
+- Plyometrie: 4 oefeningen met afbeeldingen
 - Alternatief blijft binnen dezelfde categorie
-- Bronnen worden bij oefeningen weergegeven
 
-Let op:
-De oefenafbeeldingen moeten al in de repository staan. Deze versie gebruikt de bestaande bestandsnamen van de app.
-De nieuwe generator blijft naast het bestaande Sub-40-schema draaien en overschrijft bestaande trainingsregistraties niet.
+Let op: dit vervangt de eerder geuploade V3-koppeling. Upload daarom index.html uit deze ZIP.
