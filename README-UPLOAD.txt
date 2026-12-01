@@ -1,22 +1,18 @@
-ROAD TO SUB 40 V4 - PROFIELINTEGRATIE
+V5 - ECHTE INTEGRATIE
 
-Upload deze 4 bestanden naar de root van de GitHub repository:
-- index.html (vervang bestaand)
-- activity-library.js
+Upload ALLE bestanden in deze ZIP naar de root van GitHub en vervang index.html.
+BELANGRIJK: verwijder deze oude V3/V4 bestanden uit GitHub als ze er nog staan:
+- flexible-goals-ui.js
+- flexible-goals.css
+- goal-engine.js
 - flex-profile.js
 - flex-profile.css
 
-Commit alle bestanden samen.
+De nieuwe index laadt die bestanden niet meer. profile-goals.js verwijdert bovendien een eventueel achtergebleven oude zwevende knop uit de DOM.
 
-Resultaat:
-- Geen zwevende knop meer
-- Nieuw tabblad Profiel
-- Doelen: fitter worden, afstand uitlopen, afstand + doeltempo
-- Maximaal twee activiteiten per dag
-- 'Schema genereren en activeren' vult het normale tabblad Training
-- Bestaand visueel kaartformat blijft behouden
-- Kracht: 3 oefeningen met afbeeldingen
-- Plyometrie: 4 oefeningen met afbeeldingen
-- Alternatief blijft binnen dezelfde categorie
-
-Let op: dit vervangt de eerder geuploade V3-koppeling. Upload daarom index.html uit deze ZIP.
+Werking:
+- Profiel staat in de normale tabnavigatie.
+- Fitter worden werkt zonder afstand/tijd.
+- Twee activiteiten per dag.
+- Opslaan zorgt dat de BESTAANDE plan(w) de profielplanning teruggeeft.
+- Daardoor gebruikt de BESTAANDE renderTraining() dezelfde dagkaarten, checkboxes, kracht/plyo-weergave, registratie en alternatieve-training logica.
