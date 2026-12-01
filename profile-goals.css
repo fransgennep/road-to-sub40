@@ -26,3 +26,9 @@
 @media(max-width:430px){.weekOverview{gap:3px!important}.weekDay{padding:5px 1px!important}.weekDay .weekIcons,.weekDay .weekIcons span{font-size:12px!important}.weekDay .weekIcons{grid-auto-rows:16px!important;height:32px!important}.weekDay .weekIcons span{height:16px!important;line-height:16px!important}}
 /* V11 compact images beside activity text are intentionally removed in V12. */
 .activityThumb{display:none!important}.activityText{display:contents!important}
+
+/* V14 mobile profile usability */
+.pg-card input[inputmode="text"]{font-variant-numeric:tabular-nums}
+.pg-actions{display:flex;gap:9px;flex-wrap:wrap}
+#pgCancel{background:#eaf2f7!important;color:#275673!important}
+@media(max-width:650px){.pg-card{padding-bottom:36px}.pg-actions{position:sticky;bottom:0;background:#f8fbfd;padding:10px 0;z-index:2}.pg-actions button{width:100%}}
