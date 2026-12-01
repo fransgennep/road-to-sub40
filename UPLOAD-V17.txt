@@ -1,0 +1,5 @@
+ROAD TO SUB 40 V17
+- Duurloop wordt expliciet herkend en toont 🚶.
+- Rust toont voortaan 🛏️ in plaats van een blaadje.
+- Duurloopcontrole staat voor rustcontrole om verkeerde classificatie te voorkomen.
+- Cache V35.
