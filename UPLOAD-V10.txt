@@ -1,5 +1,0 @@
-ROAD TO 10K V10 - STABILITEITSHOTFIX
-
-Deze versie maakt de voortgang/succesrate volledig geïsoleerd van de rest van de app. Een fout in de succesberekening kan daardoor Training, Voeding, Meetmomenten of de tabnavigatie niet meer blokkeren. De kernschermen worden eerst geïnitialiseerd; Voortgang pas daarna in een afgeschermde try/catch.
-
-Cache V28. Upload en vervang alle bestanden uit de ZIP.
