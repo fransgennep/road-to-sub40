@@ -41,3 +41,21 @@
 .fieldHelp{display:block;margin-top:6px;color:#667d90;font-size:11px;line-height:1.4;font-weight:500}
 
 .pg-running{grid-column:1/-1;background:#eef6fb;border:1px solid #cfe0e9;border-radius:15px;padding:13px;margin:4px 0}.pg-running h3{margin:0 0 4px}.pg-running h3 small{font-size:11px;color:#667d90;font-weight:700}.runningIntro{margin:0!important}.pg-run-field{display:flex}
+
+
+/* V25.1 polished profile layout */
+.pg-card{max-width:960px!important;padding:26px!important}
+.pg-card>h2{margin:0 44px 20px 0;font-size:28px;line-height:1.15}
+.pg-section-card{background:#fff;border:1px solid #d7e3ea;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px rgba(23,50,74,.04)}
+.pg-section-card>h3,.pg-section-heading h3{margin:0;color:#17324a;font-size:18px}
+.pg-section-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.pg-section-heading p{margin:4px 0 0;color:#667d90;font-size:12px;line-height:1.45}
+.pg-section-heading small{color:#087d56;background:#e7f8f1;border-radius:999px;padding:3px 8px;font-size:10px;vertical-align:middle}
+.pg-basics .pg-grid,.pg-running-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pg-running{background:#eef7fb;border-color:#c8dee9}
+.pg-running .field{min-width:0}
+.pg-running .fieldHelp{margin-top:7px;max-width:42ch;color:#597489}
+.pg-weekplanning .pg-day{background:#f8fbfd;border:1px solid #e2ebf0;border-radius:12px;padding:9px 10px;margin:8px 0;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr)}
+.pg-weekplanning .pg-day b{padding-left:3px}
+.pg-running[style*="display: none"]{margin:0!important;padding:0!important;border:0!important}
+@media(max-width:700px){.pg-card{padding:18px!important}.pg-card>h2{font-size:23px}.pg-section-card{padding:14px}.pg-basics .pg-grid,.pg-running-grid{grid-template-columns:1fr}.pg-weekplanning .pg-day{grid-template-columns:1fr}.pg-weekplanning .pg-day b{padding:0}.pg-actions{position:sticky;bottom:0;background:#f8fbfd;border-top:1px solid #d7e3ea;margin:18px -4px 0;padding:12px 4px}.pg-actions button{width:100%}}
