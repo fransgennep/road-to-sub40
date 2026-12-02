@@ -59,3 +59,47 @@
 .pg-weekplanning .pg-day b{padding-left:3px}
 .pg-running[style*="display: none"]{margin:0!important;padding:0!important;border:0!important}
 @media(max-width:700px){.pg-card{padding:18px!important}.pg-card>h2{font-size:23px}.pg-section-card{padding:14px}.pg-basics .pg-grid,.pg-running-grid{grid-template-columns:1fr}.pg-weekplanning .pg-day{grid-template-columns:1fr}.pg-weekplanning .pg-day b{padding:0}.pg-actions{position:sticky;bottom:0;background:#f8fbfd;border-top:1px solid #d7e3ea;margin:18px -4px 0;padding:12px 4px}.pg-actions button{width:100%}}
+
+/* V25.2 field alignment and spacing */
+.pg-card .pg-grid>.field,
+.pg-card .pg-running-grid>.field{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:6px!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+}
+.pg-card .pg-grid>.field>input,
+.pg-card .pg-grid>.field>select,
+.pg-card .pg-running-grid>.field>input,
+.pg-card .pg-running-grid>.field>select{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:46px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+}
+.pg-card .pg-grid>.field>.fieldHelp,
+.pg-card .pg-running-grid>.field>.fieldHelp{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:1px 0 0!important;
+  line-height:1.4!important;
+  min-height:31px;
+}
+.pg-basics .pg-distance,
+.pg-basics .pg-time{align-self:start!important}
+.pg-running-grid{align-items:start!important}
+.pg-running-grid>.field{background:rgba(255,255,255,.58);border:1px solid #d7e7ee;border-radius:12px;padding:12px!important;box-sizing:border-box}
+.pg-running-grid>.field:not(:has(.fieldHelp))::after{content:'';display:block;min-height:31px}
+@media(max-width:700px){
+  .pg-card .pg-grid>.field>.fieldHelp,
+  .pg-card .pg-running-grid>.field>.fieldHelp{min-height:0}
+  .pg-running-grid>.field:not(:has(.fieldHelp))::after{display:none}
+}
