@@ -13,3 +13,16 @@ test('future weeks is the default regeneration mode',async({page})=>{await page.
 test('full regeneration is available',async({page})=>{await page.click('#profileBtn');await expect(page.locator('input[name=regenerateMode][value=all]')).toBeVisible();});
 test('branding is RoadToYourGoal',async({page})=>{await expect(page).toHaveTitle(/RoadToYourGoal/i);});
 test('tempo alternatives contain ten variants',async({page})=>{const count=await page.evaluate(async()=>{const txt=await (await fetch('src/app-main.js')).text();const m=txt.match(/2:\[(.*?)\],\s*5:\[/s);return m?(m[1].match(/name:/g)||[]).length:0});expect(count).toBe(10);});
+
+test('activity symbols match generated activities, not stale preferences',async({page})=>{
+  await page.click('#profileBtn');
+  const choices=[['kracht','🏋️'],['duurloop','🏃'],['tempoloop','🏃💨'],['thuis','🏠'],['plyometrisch','🤸'],['wandelen','🚶'],['fietsen','🚴']];
+  for(let i=0;i<7;i++)await page.selectOption(`[name=a${i}]`,choices[i][0]);
+  await page.click('button[type=submit]');
+  const icons=await page.locator('.weekDay .weekIcons span').allTextContents();
+  expect(icons.slice(0,7)).toEqual(choices.map(x=>x[1]));
+});
+test('other sport and rest symbols are correct',async({page})=>{
+  await page.click('#profileBtn');await page.selectOption('[name=a0]','rust');await page.selectOption('[name=b0]','anders');await page.click('button[type=submit]');
+  await expect(page.locator('.weekDay').first().locator('.weekIcons span')).toHaveText(['🛏️','🏅']);
+});
