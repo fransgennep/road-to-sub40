@@ -30,7 +30,42 @@
   window.RTS40OpenProfile=function(){
     close(); var pb=document.getElementById('profileBtn');if(pb)pb.style.display='none'; var p=load(),m=document.createElement('div');m.id='pgModal';m.className='pg-modal';
     var rows=DAYS.map(function(d,i){return '<div class="pg-day"><b>'+d+'</b><select name="a'+i+'">'+first+'</select><select name="b'+i+'"><option value="">Geen tweede activiteit</option>'+first+'</select></div>';}).join('');
-    m.innerHTML='<div class="pg-card"><button id="pgX" type="button" class="pg-close">×</button><h2>Profiel en trainingsdoel</h2><form id="pgForm" novalidate><div class="pg-grid"><label class="field">Naam van doel<input name="raceTitle" type="text"></label><div class="pg-running"><h3>Hardloopinstellingen <small>optioneel</small></h3><p class="fieldHelp runningIntro">Deze instellingen verschijnen omdat hardlopen onderdeel is van je doel of Weekplanning.</p><div class="pg-grid"><label class="field pg-pr">Recente 10 km-tijd (optioneel)<input name="pr10k" type="text" inputmode="text" placeholder="45:00"><small class="fieldHelp">De app gebruikt deze tijd om passende tempo’s voor interval- en tempotrainingen te schatten. Geen recente 10 km-tijd? Laat dit veld leeg; het schema blijft werken op inspanningsniveau.</small></label></div></div><label class="field">Startdatum<input name="startDate" type="date"></label><label class="field">Trainingsdoel<select name="goalType"><option value="fitness">Fitter worden</option><option value="finish">Afstand afleggen</option><option value="time">Afstand + tijdsdoel</option></select></label><label class="field pg-distance">Afstand (km)<input name="distanceKm" type="number" inputmode="decimal" min="1" max="250" step="0.1"></label><label class="field pg-time">Tijdsdoel<input name="targetTime" type="text" inputmode="text" placeholder="39:59 of 5:30:00"></label><label class="field pg-run-field">Voorkeur voor hardloopondergrond<select name="terrain"><option value="road">Weg</option><option value="trail">Trail</option><option value="mixed">Gemengd</option></select></label><label class="field">Aantal weken<input name="weeks" type="number" min="6" max="30"></label><label class="field pg-run-field">Huidige loopomvang (km/week)<input name="currentKm" type="number" inputmode="decimal" min="0"></label><label class="field pg-run-field">Langste recente duurloop (km)<input name="longestKm" type="number" inputmode="decimal" min="0"></label></div><h3>Weekplanning</h3>'+rows+'<fieldset class="pg-regenerate"><legend>Schema aanpassen</legend><label><input type="radio" name="regenerateMode" value="future" checked> Alleen toekomstige weken aanpassen <small>(aanbevolen)</small></label><label><input type="radio" name="regenerateMode" value="all"> Hele schema opnieuw genereren</label><p>Afgeronde resultaten blijven altijd bewaard. Bij toekomstige weken blijven de huidige en eerdere weekschema’s ongewijzigd.</p></fieldset><div class="pg-actions"><button class="primary" type="submit">Schema genereren en toepassen</button><button id="pgCancel" type="button">Sluiten zonder opslaan</button></div><div id="pgStatus" class="pg-status"></div></form></div>';
+    m.innerHTML=`<div class="pg-card">
+      <button id="pgX" type="button" class="pg-close">×</button>
+      <h2>Profiel en trainingsdoel</h2>
+      <form id="pgForm" novalidate>
+        <section class="pg-section-card pg-basics">
+          <h3>Doelgegevens</h3>
+          <div class="pg-grid">
+            <label class="field">Naam van doel<input name="raceTitle" type="text"></label>
+            <label class="field">Startdatum<input name="startDate" type="date"></label>
+            <label class="field">Trainingsdoel<select name="goalType"><option value="fitness">Fitter worden</option><option value="finish">Afstand afleggen</option><option value="time">Afstand + tijdsdoel</option></select></label>
+            <label class="field">Aantal weken<input name="weeks" type="number" min="6" max="30"></label>
+            <label class="field pg-distance">Afstand (km)<input name="distanceKm" type="number" inputmode="decimal" min="1" max="250" step="0.1"></label>
+            <label class="field pg-time">Tijdsdoel<input name="targetTime" type="text" inputmode="text" placeholder="39:59 of 5:30:00"></label>
+          </div>
+        </section>
+
+        <section class="pg-section-card pg-weekplanning">
+          <div class="pg-section-heading"><div><h3>Weekplanning</h3><p>Kies per dag maximaal twee activiteiten.</p></div></div>
+          ${rows}
+        </section>
+
+        <section class="pg-running pg-section-card">
+          <div class="pg-section-heading"><div><h3>Hardloopinstellingen <small>optioneel</small></h3><p>De app gebruikt deze gegevens om loopafstand, trainingsbelasting en tempo beter te laten aansluiten op je huidige niveau. Laat onbekende waarden gerust leeg.</p></div></div>
+          <div class="pg-grid pg-running-grid">
+            <label class="field pg-run-field">Voorkeur voor hardloopondergrond<select name="terrain"><option value="road">Weg</option><option value="trail">Trail</option><option value="mixed">Gemengd</option></select></label>
+            <label class="field pg-pr">Recente 10 km-tijd (optioneel)<input name="pr10k" type="text" inputmode="text" placeholder="45:00"><small class="fieldHelp">Voor een passende indicatie van tempo’s bij interval- en tempotrainingen.</small></label>
+            <label class="field pg-run-field">Huidige loopomvang (km/week)<input name="currentKm" type="number" inputmode="decimal" min="0"><small class="fieldHelp">Helpt voorkomen dat de weekomvang te snel wordt verhoogd.</small></label>
+            <label class="field pg-run-field">Langste recente duurloop (km)<input name="longestKm" type="number" inputmode="decimal" min="0"><small class="fieldHelp">Wordt gebruikt als veilig vertrekpunt voor de opbouw van langere duurlopen.</small></label>
+          </div>
+        </section>
+
+        <fieldset class="pg-regenerate"><legend>Schema aanpassen</legend><label><input type="radio" name="regenerateMode" value="future" checked> Alleen toekomstige weken aanpassen <small>(aanbevolen)</small></label><label><input type="radio" name="regenerateMode" value="all"> Hele schema opnieuw genereren</label><p>Afgeronde resultaten blijven altijd bewaard. Bij toekomstige weken blijven de huidige en eerdere weekschema’s ongewijzigd.</p></fieldset>
+        <div class="pg-actions"><button class="primary" type="submit">Schema genereren en toepassen</button><button id="pgCancel" type="button">Sluiten zonder opslaan</button></div>
+        <div id="pgStatus" class="pg-status"></div>
+      </form>
+    </div>`;
     document.body.appendChild(m); var f=document.getElementById('pgForm');
     ['raceTitle','pr10k','startDate','goalType','distanceKm','targetTime','terrain','weeks','currentKm','longestKm'].forEach(function(k){f.elements[k].value=p[k]??''});
     p.schedule.forEach(function(a,i){f.elements['a'+i].value=a[0]||'rust';f.elements['b'+i].value=a[1]||''});
