@@ -16,21 +16,54 @@ function blue(w,d){const v=get(altKey(w,d));return `<section class="tf-sub tf-bl
 function red(w,o){const m=get(moveKey(w));if(m)return`<section class="tf-sub tf-red"><h4>Verplaats</h4><div class="tf-moved">Verplaatst naar <b>${D[m.target]}</b> · ${m.mode==='replace'?'vervangt geplande training':'aanvulling op geplande training'}</div></section>`;return`<section class="tf-sub tf-red"><h4>Verplaats</h4><div class="tf-actions">${available(w,o).map(x=>`<button data-target="${x.d}">${x.name}</button>`).join('')||'<span>Geen toekomstige dag beschikbaar in deze week.</span>'}</div><div class="tf-moveChoice"></div></section>`}
 function green(w,d){const v=get(feedbackKey(w,d))||{};return`<section class="tf-sub tf-green"><h4>Resultaat tempotraining</h4><div class="tf-ratings"><button type="button" data-rating="green" class="${v.rating==='green'?'active':''}">✅ Dit was prima te doen</button><button type="button" data-rating="orange" class="${v.rating==='orange'?'active':''}">🟠 Hakken over de sloot</button><button type="button" data-rating="red" class="${v.rating==='red'?'active':''}">🔴 Bij lange na niet gehaald</button></div><div class="tf-saved">${v.saved?'✓ Opgeslagen en toekomstige tempolopen herberekend':''}</div></section>`}
 function enforceDate(){const f=document.getElementById('pgForm');if(!f||f.dataset.date29)return;f.dataset.date29=1;const i=f.elements.startDate;if(!i)return;i.required=true;const l=i.closest('label');if(!l.querySelector('.tf-required')){i.insertAdjacentHTML('beforebegin','<span class="tf-required">verplicht</span>');i.insertAdjacentHTML('afterend','<small class="fieldHelp tf-startHelp">De startdatum bepaalt wanneer week 1 begint. Zonder startdatum kan geen schema worden gemaakt.</small>')}f.addEventListener('submit',e=>{if(!i.value){e.preventDefault();e.stopImmediatePropagation();document.getElementById('pgStatus').textContent='Kies eerst een startdatum. Zonder startdatum kan geen trainingsschema worden gemaakt.';i.focus()}},true)}
+const CONFIGURED='rtyg.profileConfigured.v1';
+function profileConfigured(){
+ const p=window.RTS40State?.get?.().profile;
+ return localStorage.getItem(CONFIGURED)==='true'||!!p?.startDate;
+}
+function initializeNewProfile(){
+ const f=document.getElementById('pgForm');if(!f||f.dataset.newProfileDefaults)return;
+ f.dataset.newProfileDefaults='1';
+ if(profileConfigured())return;
+ if(f.elements.goalType)f.elements.goalType.value='fitness';
+ for(let i=0;i<7;i++){
+   if(f.elements['a'+i])f.elements['a'+i].value='rust';
+   if(f.elements['b'+i])f.elements['b'+i].value='';
+ }
+}
+function markConfigured(){
+ const f=document.getElementById('pgForm');if(!f||f.dataset.configuredListener)return;
+ f.dataset.configuredListener='1';
+ f.addEventListener('submit',()=>{if(f.elements.startDate?.value)localStorage.setItem(CONFIGURED,'true')},true);
+}
+function clearUnconfiguredSchedule(){
+ if(profileConfigured())return false;
+ document.querySelectorAll('.weekDay .weekIcons').forEach(x=>x.innerHTML='');
+ const host=document.querySelector('#trainingDays .dayDetail');
+ if(host){
+   host.querySelectorAll('.activity,.motivation,.strengthSuggestions,.alternativeBox,.resultBox,.replanBox,.tempoCoachInfo,.tf-panel').forEach(x=>x.remove());
+   if(!host.querySelector('.tf-onboardingEmpty')){
+     const msg=document.createElement('div');msg.className='details tf-onboardingEmpty';msg.textContent='Nog geen training gepland. Open Profiel, kies een startdatum en stel je Weekplanning in.';
+     (host.querySelector('.dayhead')||host).after(msg);
+   }
+ }
+ return true;
+}
 function enforceProfileVisibility(){
- const f=document.getElementById('pgForm');if(!f)return;
+ const f=document.getElementById('pgForm');if(!f)return;initializeNewProfile();markConfigured();
  const goal=f.elements.goalType?.value||'fitness';
  const distance=f.elements.distanceKm?.closest('.field');
  const target=f.elements.targetTime?.closest('.field');
  const hasRun=goal!=='fitness'||Array.from({length:7},(_,i)=>[f.elements['a'+i]?.value,f.elements['b'+i]?.value]).flat().some(x=>x==='duurloop'||x==='tempoloop');
- if(distance)distance.style.display=goal==='fitness'?'none':'flex';
- if(target)target.style.display=goal==='time'?'flex':'none';
+ if(distance){distance.style.setProperty('display',goal==='fitness'?'none':'flex','important');distance.hidden=goal==='fitness'};
+ if(target){target.style.setProperty('display',goal==='time'?'flex':'none','important');target.hidden=goal!=='time'};
  const running=f.querySelector('.pg-running');if(running)running.style.display=hasRun?'block':'none';
  f.querySelectorAll('.pg-run-field,.pg-pr').forEach(x=>x.style.display=hasRun?'flex':'none');
 }
 function removeLegacy(){document.querySelectorAll('.tempoCoachInfo,.alternativeBox,.replanBox,.tempoFeedback,.resultBox,.tf-panel,.tf-movedActivity').forEach(x=>{if(x.closest('.dayDetail')||x.classList.contains('tf-panel'))x.remove()})}
 function panel(){const w=week(),d=active(),o=origin(),card=document.querySelector('.dayDetail');removeLegacy();if(!card||o<0||d!==effective(w))return;const move=get(moveKey(w));if(move&&d===move.target){const moved=document.createElement('label');moved.className='activity tf-movedActivity';const key=completionKey(w),done=localStorage.getItem(key)==='true';moved.innerHTML=`<input type="checkbox" ${done?'checked':''}><div class="${done?'done':''}"><b>🏃💨 ${esc(tempoLabel(w))}</b><div class="details">Verplaatste tempotraining vanaf ${D[move.origin]} · ${move.mode==='replace'?'vervangt geplande training':'aanvulling op geplande training'}</div></div>`;moved.querySelector('input').onchange=e=>{localStorage.setItem(key,JSON.stringify(e.target.checked));moved.querySelector('div').classList.toggle('done',e.target.checked)};(card.querySelector('.activity:last-of-type')||card.querySelector('.dayhead')).after(moved)}const p=document.createElement('section');p.className='tf-panel';p.innerHTML=`<header class="tf-intro"><h3>Extra aandacht voor je tempotraining</h3><p><b>Dit is een tempotraining, je zwaarste training en daar besteden we extra aandacht aan.</b></p><p>Wil je je training veranderen? Kies <b>Andere tempotraining</b> in het blauwe blok. Je krijgt een training met dezelfde intensiteit waar je mogelijk motivatie van krijgt.</p><p>Wil je je training verzetten? Kies <b>Verplaats</b> in het rode blok. De training mag één keer vooruit worden verplaatst naar iedere toekomstige dag in dezelfde week, zolang daar nog geen tempoloop staat.</p><p>In het groene blok geef je aan hoe je tempotraining verlopen is, nadat je deze hebt afgerond. De app gebruikt het resultaat uitsluitend om toekomstige tempolopen aan te passen; het verandert je voortgangsscore niet.</p></header><div class="tf-sections">${blue(w,d)}${red(w,o)}${green(w,d)}</div>`;(card.querySelector('.activity:last-of-type')||card.querySelector('.dayhead')).after(p);}
 let rendering=false,scheduled=false;
-function render(){if(rendering||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;rendering=true;enforceDate();enforceProfileVisibility();patchIcons();panel();rendering=false})}
+function render(){if(rendering||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;rendering=true;enforceDate();enforceProfileVisibility();if(!clearUnconfiguredSchedule()){patchIcons();panel()}else{removeLegacy()};rendering=false})}
 function saveRating(button){const panelEl=button.closest('.tf-panel'),w=week(),d=active(),rating=button.dataset.rating,savedAt=new Date().toISOString();set(feedbackKey(w,d),{rating,saved:true,savedAt});localStorage.setItem(completionKey(w),JSON.stringify(true));if(window.RTS40State){const state=RTS40State.get(),results={...(state.results||{})};results[feedbackKey(w,d)]={rating,saved:true,savedAt};RTS40State.update('results',results)}panelEl.querySelectorAll('[data-rating]').forEach(x=>x.classList.toggle('active',x.dataset.rating===rating));const msg=panelEl.querySelector('.tf-saved');if(msg)msg.textContent='✓ Opgeslagen en toekomstige tempolopen herberekend'}
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button)return;
