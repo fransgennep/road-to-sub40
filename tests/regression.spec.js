@@ -8,3 +8,8 @@ test('two activity icons stay inside week buttons',async({page})=>{await page.cl
 test('home training does not contain walking',async({page})=>{await page.click('#profileBtn');await page.selectOption('[name=a0]','thuis');await page.click('button[type=submit]');await page.locator('.weekDay').first().click();await expect(page.locator('#trainingDays')).not.toContainText('Stevig wandelen');});
 test('strength cards only appear for strength',async({page})=>{await page.click('#profileBtn');await page.selectOption('[name=a0]','thuis');await page.click('button[type=submit]');await page.locator('.weekDay').first().click();await expect(page.locator('.exerciseType')).toHaveCount(0);});
 test('no horizontal overflow',async({page})=>{const result=await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1);expect(result).toBeTruthy();});
+
+test('future weeks is the default regeneration mode',async({page})=>{await page.click('#profileBtn');await expect(page.locator('input[name=regenerateMode][value=future]')).toBeChecked();});
+test('full regeneration is available',async({page})=>{await page.click('#profileBtn');await expect(page.locator('input[name=regenerateMode][value=all]')).toBeVisible();});
+test('branding is RoadToYourGoal',async({page})=>{await expect(page).toHaveTitle(/RoadToYourGoal/i);});
+test('tempo alternatives contain ten variants',async({page})=>{const count=await page.evaluate(async()=>{const txt=await (await fetch('src/app-main.js')).text();const m=txt.match(/2:\[(.*?)\],\s*5:\[/s);return m?(m[1].match(/name:/g)||[]).length:0});expect(count).toBe(10);});
