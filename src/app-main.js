@@ -70,7 +70,7 @@ function goalPaceSeconds(){return goalSeconds()/10}
 function adaptiveQuality(w){let original=Q[w-1],delta=goalPaceSeconds()-239.9;return original.replace(/(\d):(\d{2})/g,(x,m,ss)=>clock((+m*60+ +ss)+delta))}
 function refreshGoal(){let t=get('goal10k','39:59');goalTimeDisplay.textContent=t;goalPaceDisplay.textContent=clock(goalPaceSeconds());let pr=get('pr10k','');let prEl=document.getElementById('prTimeDisplay');if(prEl)prEl.textContent=pr||'--:--';let title=get('raceTitle','RoadToYourGoal');let titleEl=document.getElementById('raceTitleDisplay');if(titleEl)titleEl.textContent=String(title).toUpperCase();document.title=title}
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function scheduleStart(){let raw=get('startDate','');if(!raw)return null;let d=new Date(raw+'T12:00:00');return isNaN(d)?null:d}
+function scheduleStart(){let raw=get('startDate','');if(!raw)return null;let d=new Date(raw+'T12:00:00');if(isNaN(d))return null;d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 function trainingDate(w,d){let start=scheduleStart();if(!start)return null;let x=new Date(start);x.setDate(x.getDate()+((w-1)*7)+d);return x}
 function dateLabel(w,d){let x=trainingDate(w,d);return x?x.toLocaleDateString('nl-NL',{day:'2-digit',month:'2-digit'}):''}function fullDateLabel(w,d){let x=trainingDate(w,d);return x?x.toLocaleDateString('nl-NL',{weekday:'short',day:'2-digit',month:'short'}):''}
 function isPastTrainingDay(w,d){let x=trainingDate(w,d);if(!x)return false;let today=new Date();today.setHours(0,0,0,0);x.setHours(0,0,0,0);return x<today}
