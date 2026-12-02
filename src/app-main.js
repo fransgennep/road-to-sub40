@@ -1,6 +1,20 @@
 
 const D=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'],I=['🏋️','🏃','🔥','🏋️','🌿','🏃','🛌'];
-  function trainingIcon(label,type){if(type==='kracht')return '🏋️';if(type==='thuis')return '🏠';if(type==='plyometrisch')return '🤸';if(type==='duurloop')return '🚶';if(type==='rust')return '🛏️';if(type==='tempoloop')return '🏃💨';let x=String(label||'');if(/Kracht/i.test(x))return '🏋️';if(/Thuis/i.test(x))return '🏠';if(/Plyometrisch/i.test(x))return '🤸';if(/Rust/i.test(x))return '🛏️';if(/tempo|interval|×|@/i.test(x))return '🏃💨';if(/rustig|km/i.test(x))return '🚶';return '📅'}
+  function trainingIcon(label,type){
+    const text=String(label||'').toLowerCase();
+    const category=String(type||'').toLowerCase();
+    if(/^kracht$/.test(text)||text.includes('krachttraining'))return '🏋️';
+    if(text.includes('thuis training'))return '🏠';
+    if(text.includes('plyometrisch'))return '🤸';
+    if(text.includes('wandelen')||text.includes('hiking'))return '🚶';
+    if(text.includes('fietsen'))return '🚴';
+    if(text.includes('andere sport'))return '🏅';
+    if(text.includes('rust')||text.includes('herstel'))return '🛏️';
+    if(text.includes('tempo')||text.includes('interval')||text.includes('×')||text.includes('@'))return '🏃💨';
+    if(text.includes(' km')||text.includes('duurloop')||text.includes('trail')||text.includes('rustig'))return '🏃';
+    const fallback={kracht:'🏋️',thuis:'🏠',plyometrisch:'🤸',wandelen:'🚶',fietsen:'🚴',anders:'🏅',rust:'🛏️',tempoloop:'🏃💨',duurloop:'🏃'};
+    return fallback[category]||'📅';
+  }
   function profileTypesForDay(d){let p=get('dayPreferences',[]),p2=get('dayPreferences2',[]),r=[];if(Array.isArray(p)&&p[d])r.push(p[d]);if(Array.isArray(p2)&&p2[d]&&p2[d]!==p[d])r.push(p2[d]);return r}
   const MOT_DAY=[
 ['Begin beheerst; kwaliteit groeit uit aandacht.','Gebruik je rustige kilometers om ritme te vinden.','Loop het tempo ontspannen en precies.','Elke sterke herhaling bouwt aan je fundament.','Herstel maakt de training van morgen mogelijk.','Blijf geduldig; duur ontstaat kilometer voor kilometer.','Rust is vandaag je belangrijkste trainingsprikkel.'],
