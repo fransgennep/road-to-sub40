@@ -190,3 +190,62 @@ test('profile fields align as stacked labels, controls and help text',async({pag
     expect(cb.width).toBeLessThanOrEqual(fb.width+1);
   }
 });
+
+test('start date is required and explains its effect on week 1',async({page})=>{
+  await page.click('#profileBtn');
+  const start=page.locator('[name=startDate]');
+  await expect(start).toHaveAttribute('required','');
+  await expect(page.locator('.pg-startdate .requiredBadge')).toHaveText('verplicht');
+  await expect(page.locator('.pg-startdate .fieldHelp')).toContainText('Dagen vóór deze datum blijven leeg');
+  await start.fill('');
+  await page.click('button[type=submit]');
+  await expect(page.locator('#pgStatus')).toContainText('Kies eerst een startdatum');
+  await expect(page.locator('#pgModal')).toBeVisible();
+});
+
+test('duration runs rotate through ten varied suggestions including elevation',async({page})=>{
+  await page.click('#profileBtn');
+  await page.fill('[name=startDate]','2026-12-07');
+  await page.selectOption('[name=goalType]','fitness');
+  for(let i=0;i<7;i++){await page.selectOption(`[name=a${i}]`,i===1?'duurloop':'rust');await page.selectOption(`[name=b${i}]`,'');}
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  const suggestions=[];
+  for(let week=1;week<=10;week++) suggestions.push(await page.evaluate(w=>RTS40ProfilePlan.plan(w)[1][0],week));
+  expect(new Set(suggestions).size).toBe(10);
+  expect(suggestions.some(x=>/hoogtemeters/.test(x))).toBeTruthy();
+  expect(suggestions.some(x=>/trail|onverhard/.test(x))).toBeTruthy();
+  expect(suggestions.some(x=>/progressief/.test(x))).toBeTruthy();
+});
+
+test('tempo controls follow tempoloop category on any weekday',async({page})=>{
+  await page.click('#profileBtn');
+  await page.fill('[name=startDate]','2026-12-07');
+  for(let i=0;i<7;i++){await page.selectOption(`[name=a${i}]`,'duurloop');await page.selectOption(`[name=b${i}]`,'');}
+  await page.selectOption('[name=a4]','tempoloop');
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  for(const day of [0,1,2,3,5,6]){await page.locator('.weekDay').nth(day).click();await expect(page.locator('.tempoCoachInfo')).toHaveCount(0);await expect(page.locator('.tempoFeedback')).toHaveCount(0)}
+  await page.locator('.weekDay').nth(4).click();
+  await expect(page.locator('.tempoCoachInfo')).toContainText('Dit is een tempotraining');
+  await expect(page.locator('.alternativeBox')).toBeVisible();
+  await expect(page.locator('.tempoFeedback')).toBeVisible();
+});
+
+test('tempo feedback is green orange red and controls future difficulty',async({page})=>{
+  await page.click('#profileBtn');await page.fill('[name=startDate]','2026-12-07');await page.selectOption('[name=a2]','tempoloop');await page.check('input[name=regenerateMode][value=all]');await page.click('button[type=submit]');
+  await page.locator('.weekDay').nth(2).click();
+  await expect(page.locator('.tempoRating button')).toHaveText(['✅ Dit was prima te doen','🟠 Hakken over de sloot','🔴 Bij lange na niet gehaald']);
+  const base=await page.evaluate(()=>RTS40ProfilePlan.plan(2)[2][0]);
+  await page.locator('.tempoRating button[data-status=green]').click();await page.click('text=Resultaat opslaan');
+  const harder=await page.evaluate(()=>adjustedTempoLabel(RTS40ProfilePlan.plan(2)[2][0],2));
+  expect(harder).not.toBe(base);
+});
+
+test('tempo feedback does not directly change progress percentage',async({page})=>{
+  await page.click('#profileBtn');await page.fill('[name=startDate]','2026-12-07');await page.selectOption('[name=a2]','tempoloop');await page.check('input[name=regenerateMode][value=all]');await page.click('button[type=submit]');
+  await page.locator('.weekDay').nth(2).click();await page.locator('.tempoRating button[data-status=red]').click();await page.click('text=Resultaat opslaan');
+  await page.evaluate(()=>localStorage.setItem('act-1-2-0','false'));
+  const score=await page.evaluate(()=>weekSuccess(1).rate);
+  expect(score).toBe(0);
+});
