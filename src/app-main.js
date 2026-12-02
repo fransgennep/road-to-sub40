@@ -54,7 +54,7 @@ function clock(sec){sec=Math.max(1,Math.round(sec));return Math.floor(sec/60)+':
 function goalSeconds(){return parseClock(get('goal10k','39:59'))||2399}
 function goalPaceSeconds(){return goalSeconds()/10}
 function adaptiveQuality(w){let original=Q[w-1],delta=goalPaceSeconds()-239.9;return original.replace(/(\d):(\d{2})/g,(x,m,ss)=>clock((+m*60+ +ss)+delta))}
-function refreshGoal(){let t=get('goal10k','39:59');goalTimeDisplay.textContent=t;goalPaceDisplay.textContent=clock(goalPaceSeconds());let pr=get('pr10k','');let prEl=document.getElementById('prTimeDisplay');if(prEl)prEl.textContent=pr||'--:--';let title=get('raceTitle','Road to Sub 40');let titleEl=document.getElementById('raceTitleDisplay');if(titleEl)titleEl.textContent=String(title).toUpperCase();document.title=title}
+function refreshGoal(){let t=get('goal10k','39:59');goalTimeDisplay.textContent=t;goalPaceDisplay.textContent=clock(goalPaceSeconds());let pr=get('pr10k','');let prEl=document.getElementById('prTimeDisplay');if(prEl)prEl.textContent=pr||'--:--';let title=get('raceTitle','RoadToYourGoal');let titleEl=document.getElementById('raceTitleDisplay');if(titleEl)titleEl.textContent=String(title).toUpperCase();document.title=title}
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function scheduleStart(){let raw=get('startDate','');if(!raw)return null;let d=new Date(raw+'T12:00:00');return isNaN(d)?null:d}
 function trainingDate(w,d){let start=scheduleStart();if(!start)return null;let x=new Date(start);x.setDate(x.getDate()+((w-1)*7)+d);return x}
@@ -85,9 +85,16 @@ const SUG={0:[
       {name:'Herstel-fartlek',detail:'8 km rustig met 6 × 30 seconden vlot, telkens 2 minuten zeer rustig.',effort:'Vergelijkbare totale inspanning'}
     ],
     2:[
-      {name:'Tijdgestuurde intervallen',detail:'Vervang de geplande blokken door dezelfde totale tempominuten, verdeeld als 6 × 4 minuten. Herstel: 90 seconden dribbel.',effort:'Zelfde totale kwaliteitstijd'},
-      {name:'Korte baanintervallen',detail:'Vervang de kern door 12 × 400 meter. Loop circa 5–10 sec/km sneller dan het geplande kilometertempo. Herstel: 200 meter dribbel.',effort:'Vergelijkbare kwaliteitsbelasting'},
-      {name:'Fartlek op de weg',detail:'10 minuten rustig, daarna 10 × 2 minuten stevig / 1 minuut rustig, gevolgd door 10 minuten uitlopen.',effort:'Vergelijkbare cardiovasculaire prikkel'}
+      {name:'6 × 4 minuten',detail:'6 × 4 minuten stevig met 90 seconden rustig dribbelen. Inclusief 10–15 minuten in- en uitlopen.',effort:'Zelfde totale kwaliteitstijd'},
+      {name:'12 × 400 meter',detail:'12 × 400 meter circa 5–10 sec/km sneller dan het geplande kilometertempo. Herstel: 200 meter dribbel.',effort:'Korte herhalingen, vergelijkbare kwaliteitsbelasting'},
+      {name:'10 × 2 minuten fartlek',detail:'10 minuten rustig, daarna 10 × 2 minuten stevig / 1 minuut rustig, gevolgd door 10 minuten uitlopen.',effort:'Vergelijkbare cardiovasculaire prikkel'},
+      {name:'5 × 1 kilometer',detail:'5 × 1 km rond 10 km-tempo. Herstel: 2 minuten rustig dribbelen.',effort:'Klassieke 10 km-specifieke interval'},
+      {name:'3 × 2 kilometer',detail:'3 × 2 km gecontroleerd stevig, iets langzamer dan 10 km-tempo. Herstel: 3 minuten dribbel.',effort:'Langere blokken voor tempovastheid'},
+      {name:'4 × 6 minuten',detail:'4 × 6 minuten op drempelinspanning. Herstel: 2 minuten rustig.',effort:'Drempeltraining met beheersbare blokken'},
+      {name:'Piramide 1-2-3-4-3-2-1',detail:'Loop 1-2-3-4-3-2-1 minuten vlot met telkens 1 minuut rustig herstel.',effort:'Variatie met oplopende en aflopende belasting'},
+      {name:'8 × 600 meter',detail:'8 × 600 meter iets sneller dan 10 km-tempo. Herstel: 90 seconden dribbel.',effort:'Snelheid en loopeconomie'},
+      {name:'20 minuten tempoloop',detail:'10–15 minuten inlopen, 20 minuten aaneengesloten comfortabel zwaar, daarna uitlopen.',effort:'Continue drempelprikkel'},
+      {name:'3 × 8 minuten',detail:'3 × 8 minuten stevig met 2 minuten rustig dribbelen. Houd alle drie blokken gelijkmatig.',effort:'Duurzame drempelbelasting'}
     ],
     5:[
       {name:'Lange duurloop op tijd',detail:'Loop dezelfde verwachte tijd als de geplande afstand, volledig in rustig praattempo.',effort:'Zelfde duurbelasting'},
