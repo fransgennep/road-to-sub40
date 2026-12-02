@@ -154,3 +154,21 @@ test('leg-core session varies one core exercise per session',async({page})=>{
   await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(4);
   await expect(page.locator('.strengthSuggestions .exerciseType')).toHaveText(['Kracht leg-core','Kracht leg-core','Kracht leg-core','Core']);
 });
+
+test('running settings group contains all running baseline fields',async({page})=>{
+  await page.click('#profileBtn');
+  await page.selectOption('[name=goalType]','time');
+  const group=page.locator('.pg-running');
+  await expect(group.locator('[name=terrain]')).toBeVisible();
+  await expect(group.locator('[name=pr10k]')).toBeVisible();
+  await expect(group.locator('[name=currentKm]')).toBeVisible();
+  await expect(group.locator('[name=longestKm]')).toBeVisible();
+  await expect(group).toContainText('trainingsbelasting');
+  await expect(group).toContainText('veilig vertrekpunt');
+});
+
+test('profile sections render in logical order',async({page})=>{
+  await page.click('#profileBtn');
+  const headings=await page.locator('.pg-card h3').allTextContents();
+  expect(headings.slice(0,3)).toEqual(['Doelgegevens','Weekplanning','Hardloopinstellingen optioneel']);
+});
