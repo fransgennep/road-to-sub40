@@ -172,3 +172,21 @@ test('profile sections render in logical order',async({page})=>{
   const headings=await page.locator('.pg-card h3').allTextContents();
   expect(headings.slice(0,3)).toEqual(['Doelgegevens','Weekplanning','Hardloopinstellingen optioneel']);
 });
+
+test('profile fields align as stacked labels, controls and help text',async({page})=>{
+  await page.click('#profileBtn');
+  await page.selectOption('[name=goalType]','time');
+  const time=page.locator('.pg-time');
+  const timeLabel=await time.boundingBox();
+  const timeInput=await time.locator('input').boundingBox();
+  expect(timeInput.x).toBeGreaterThanOrEqual(timeLabel.x-1);
+  expect(timeInput.width).toBeLessThanOrEqual(timeLabel.width+1);
+  const running=page.locator('.pg-running-grid>.field');
+  await expect(running).toHaveCount(4);
+  for(let i=0;i<4;i++){
+    const field=running.nth(i),control=field.locator('input,select').first();
+    const fb=await field.boundingBox(),cb=await control.boundingBox();
+    expect(cb.x).toBeGreaterThanOrEqual(fb.x-1);
+    expect(cb.width).toBeLessThanOrEqual(fb.width+1);
+  }
+});
