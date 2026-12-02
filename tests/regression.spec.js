@@ -26,3 +26,25 @@ test('other sport and rest symbols are correct',async({page})=>{
   await page.click('#profileBtn');await page.selectOption('[name=a0]','rust');await page.selectOption('[name=b0]','anders');await page.click('button[type=submit]');
   await expect(page.locator('.weekDay').first().locator('.weekIcons span')).toHaveText(['🛏️','🏅']);
 });
+
+test('week symbols use current profile schedule as single source of truth',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('dayPreferences',JSON.stringify(['kracht','rust','rust','rust','rust','rust','rust']));
+    localStorage.setItem('dayPreferences2',JSON.stringify(['','','','','','','']));
+  });
+  await page.reload();
+  await page.evaluate(()=>document.getElementById('supabaseAuth').style.display='none');
+  await page.click('#profileBtn');
+  await page.selectOption('[name=a0]','kracht');
+  await page.selectOption('[name=a1]','duurloop');
+  await page.selectOption('[name=a2]','tempoloop');
+  await page.selectOption('[name=a3]','thuis');
+  await page.selectOption('[name=a4]','plyometrisch');
+  await page.selectOption('[name=b4]','anders');
+  await page.selectOption('[name=a5]','wandelen');
+  await page.selectOption('[name=a6]','fietsen');
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  const perDay=await page.locator('.weekDay').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('.weekIcons span')].map(x=>x.textContent)));
+  expect(perDay).toEqual([['🏋️'],['🏃'],['🏃💨'],['🏠'],['🤸','🏅'],['🚶'],['🚴']]);
+});
