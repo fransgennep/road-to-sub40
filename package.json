@@ -1,1 +1,1 @@
-{"name":"road-to-sub40","private":true,"version":"1.0.0","scripts":{"test":"playwright test","test:mobile":"playwright test --project=pixel-393 --project=mobile-360 --project=mobile-412 --project=iphone-390"},"devDependencies":{"@playwright/test":"^1.49.0","http-server":"^14.1.1"}}
+{"name":"road-to-your-goal","private":true,"version":"1.0.0","scripts":{"test":"playwright test","test:mobile":"playwright test --project=pixel-393 --project=mobile-360 --project=mobile-412 --project=iphone-390"},"devDependencies":{"@playwright/test":"^1.49.0","http-server":"^14.1.1"}}
