@@ -80,3 +80,45 @@ test('10 km PR explains why it is requested',async({page})=>{
   await expect(page.locator('.pg-pr .fieldHelp')).toContainText('tempo’s voor interval- en tempotrainingen');
   await expect(page.locator('.pg-pr .fieldHelp')).toContainText('Laat dit veld leeg');
 });
+
+test('pre-start days have no icon, activity, or motivation quote',async({page})=>{
+  await page.click('#profileBtn');
+  await page.fill('[name=startDate]','2026-12-02');
+  await page.selectOption('[name=a0]','kracht');
+  await page.selectOption('[name=a1]','duurloop');
+  await page.selectOption('[name=a2]','tempoloop');
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  await expect(page.locator('.weekDay').nth(0).locator('.weekIcons span')).toHaveCount(0);
+  await expect(page.locator('.weekDay').nth(1).locator('.weekIcons span')).toHaveCount(0);
+  await page.locator('.weekDay').nth(0).click();
+  await expect(page.locator('.dayDetail .motivation')).toHaveCount(0);
+  await expect(page.locator('.dayDetail .activity')).toHaveCount(0);
+  await expect(page.locator('.dayDetail .noTraining')).toContainText('nog niet gestart');
+});
+
+test('strength choices split into leg-core and chest-arm with same symbol',async({page})=>{
+  await page.click('#profileBtn');
+  await expect(page.locator('[name=a0] option[value=kracht_leg_core]')).toHaveText('Kracht leg-core');
+  await expect(page.locator('[name=a0] option[value=kracht_chest_arm]')).toHaveText('Kracht chest-arm');
+  await page.selectOption('[name=a0]','kracht_leg_core');
+  await page.selectOption('[name=a1]','kracht_chest_arm');
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  await expect(page.locator('.weekDay').nth(0).locator('.weekIcons')).toHaveText('🏋️');
+  await expect(page.locator('.weekDay').nth(1).locator('.weekIcons')).toHaveText('🏋️');
+});
+
+test('strength sessions contain three strength exercises and no plyometrics',async({page})=>{
+  await page.click('#profileBtn');await page.selectOption('[name=a0]','kracht_leg_core');await page.check('input[name=regenerateMode][value=all]');await page.click('button[type=submit]');
+  await page.locator('.weekDay').nth(0).click();
+  await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(3);
+  await expect(page.locator('.strengthSuggestions')).not.toContainText('Plyometrie');
+});
+
+test('chest-arm strength uses chest-arm exercise library',async({page})=>{
+  await page.click('#profileBtn');await page.selectOption('[name=a0]','kracht_chest_arm');await page.check('input[name=regenerateMode][value=all]');await page.click('button[type=submit]');
+  await page.locator('.weekDay').nth(0).click();
+  await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(3);
+  await expect(page.locator('.strengthSuggestions')).toContainText(/Push-up|Dumbbell chest press|Seated shoulder press|Biceps|Triceps|One-arm/);
+});
