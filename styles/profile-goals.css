@@ -39,3 +39,5 @@
 .pg-regenerate{border:1px solid #d6e2ea;border-radius:14px;padding:12px;margin:18px 0 4px}.pg-regenerate legend{font-weight:800;padding:0 6px}.pg-regenerate label{display:flex;align-items:center;gap:8px;margin:8px 0}.pg-regenerate input{width:auto!important}.pg-regenerate small,.pg-regenerate p{color:#667d90}.pg-regenerate p{font-size:12px;margin:8px 0 0}
 
 .fieldHelp{display:block;margin-top:6px;color:#667d90;font-size:11px;line-height:1.4;font-weight:500}
+
+.pg-running{grid-column:1/-1;background:#eef6fb;border:1px solid #cfe0e9;border-radius:15px;padding:13px;margin:4px 0}.pg-running h3{margin:0 0 4px}.pg-running h3 small{font-size:11px;color:#667d90;font-weight:700}.runningIntro{margin:0!important}.pg-run-field{display:flex}
