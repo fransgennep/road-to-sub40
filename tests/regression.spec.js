@@ -112,7 +112,8 @@ test('strength choices split into leg-core and chest-arm with same symbol',async
 test('strength sessions contain three strength exercises and no plyometrics',async({page})=>{
   await page.click('#profileBtn');await page.selectOption('[name=a0]','kracht_leg_core');await page.check('input[name=regenerateMode][value=all]');await page.click('button[type=submit]');
   await page.locator('.weekDay').nth(0).click();
-  await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(3);
+  await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(4);
+  await expect(page.locator('.strengthSuggestions')).toContainText('Core');
   await expect(page.locator('.strengthSuggestions')).not.toContainText('Plyometrie');
 });
 
@@ -121,4 +122,35 @@ test('chest-arm strength uses chest-arm exercise library',async({page})=>{
   await page.locator('.weekDay').nth(0).click();
   await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(3);
   await expect(page.locator('.strengthSuggestions')).toContainText(/Push-up|Dumbbell chest press|Seated shoulder press|Biceps|Triceps|One-arm/);
+});
+
+test('fitness without running hides optional running settings',async({page})=>{
+  await page.click('#profileBtn');
+  await page.selectOption('[name=goalType]','fitness');
+  for(let i=0;i<7;i++){await page.selectOption(`[name=a${i}]`,i%2===0?'wandelen':'rust');await page.selectOption(`[name=b${i}]`,'');}
+  await expect(page.locator('.pg-running')).toBeHidden();
+  await expect(page.locator('.pg-run-field').first()).toBeHidden();
+});
+
+test('adding a run to fitness reveals optional running settings',async({page})=>{
+  await page.click('#profileBtn');
+  await page.selectOption('[name=goalType]','fitness');
+  for(let i=0;i<7;i++){await page.selectOption(`[name=a${i}]`,'wandelen');await page.selectOption(`[name=b${i}]`,'');}
+  await page.selectOption('[name=a2]','duurloop');
+  await expect(page.locator('.pg-running')).toBeVisible();
+  await expect(page.locator('.pg-run-field').first()).toBeVisible();
+});
+
+test('home strength option is removed',async({page})=>{
+  await page.click('#profileBtn');
+  await expect(page.locator('[name=a0] option[value=thuis]')).toHaveCount(0);
+  await expect(page.locator('[name=a0] option[value=kracht_leg_core]')).toHaveText('Kracht leg-core');
+  await expect(page.locator('[name=a0] option[value=kracht_chest_arm]')).toHaveText('Kracht chest-arm');
+});
+
+test('leg-core session varies one core exercise per session',async({page})=>{
+  await page.click('#profileBtn');await page.selectOption('[name=a0]','kracht_leg_core');await page.check('input[name=regenerateMode][value=all]');await page.click('button[type=submit]');
+  await page.locator('.weekDay').first().click();
+  await expect(page.locator('.strengthSuggestions .exerciseGuide')).toHaveCount(4);
+  await expect(page.locator('.strengthSuggestions .exerciseType')).toHaveText(['Kracht leg-core','Kracht leg-core','Kracht leg-core','Core']);
 });
