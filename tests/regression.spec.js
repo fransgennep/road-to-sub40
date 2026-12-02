@@ -59,3 +59,24 @@ test('week buttons exactly follow Weekplanning selections',async({page})=>{
   const perDay=await page.locator('.weekDay').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('.weekIcons span')].map(x=>x.textContent)));
   expect(perDay).toEqual([['🏋️'],['🏃'],['🏃'],['🏋️'],['🤸','🏅'],['🏃'],['🏃']]);
 });
+
+test('week 1 starts on selected start date and earlier weekdays are empty',async({page})=>{
+  await page.click('#profileBtn');
+  await page.fill('[name=startDate]','2026-12-02');
+  await page.selectOption('[name=a0]','kracht');
+  await page.selectOption('[name=a1]','duurloop');
+  await page.selectOption('[name=a2]','tempoloop');
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  const perDay=await page.locator('.weekDay').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('.weekIcons span')].map(x=>x.textContent)));
+  expect(perDay[0]).toEqual([]);
+  expect(perDay[1]).toEqual([]);
+  expect(perDay[2]).toEqual(['🏃💨']);
+});
+
+test('10 km PR explains why it is requested',async({page})=>{
+  await page.click('#profileBtn');
+  await page.selectOption('[name=goalType]','time');
+  await expect(page.locator('.pg-pr .fieldHelp')).toContainText('tempo’s voor interval- en tempotrainingen');
+  await expect(page.locator('.pg-pr .fieldHelp')).toContainText('Laat dit veld leeg');
+});
