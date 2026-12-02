@@ -48,3 +48,14 @@ test('week symbols use current profile schedule as single source of truth',async
   const perDay=await page.locator('.weekDay').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('.weekIcons span')].map(x=>x.textContent)));
   expect(perDay).toEqual([['🏋️'],['🏃'],['🏃💨'],['🏠'],['🤸','🏅'],['🚶'],['🚴']]);
 });
+
+test('week buttons exactly follow Weekplanning selections',async({page})=>{
+  await page.click('#profileBtn');
+  const schedule=['kracht','duurloop','duurloop','kracht','plyometrisch','duurloop','duurloop'];
+  for(let i=0;i<7;i++)await page.selectOption(`[name=a${i}]`,schedule[i]);
+  await page.selectOption('[name=b4]','anders');
+  await page.check('input[name=regenerateMode][value=all]');
+  await page.click('button[type=submit]');
+  const perDay=await page.locator('.weekDay').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('.weekIcons span')].map(x=>x.textContent)));
+  expect(perDay).toEqual([['🏋️'],['🏃'],['🏃'],['🏋️'],['🤸','🏅'],['🏃'],['🏃']]);
+});
