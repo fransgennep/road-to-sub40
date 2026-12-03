@@ -1,3 +1,5 @@
 .schema-pace-reference{display:block;margin-top:7px;color:#52677a;font-size:.78rem;line-height:1.35}
 .schema-pace-error{margin:12px 0;padding:12px 14px;border:1px solid #d92d20;border-left-width:5px;border-radius:10px;background:#fff1f0;color:#7a271a}
 .schema-pace-error strong{color:#b42318}
+
+.pg-status:not(:empty){margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff1f0;color:#a12622;font-weight:600}.pg-time small{margin-top:4px;color:#52677a}.tf-paceAdvice .schema-pace-reference{font-weight:400}
