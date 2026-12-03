@@ -22,7 +22,13 @@ function adaptive(zone){const xs=feedback().filter(x=>(x.zone||inferZone(x.worko
 function inferZone(label){label=String(label||'');if(/400 m|1 min|90 sec/i.test(label))return'R';if(/600 m|800 m|1 km|1200 m|2 min|3 min|4 min/i.test(label))return'I';if(/marathon/i.test(label))return'M';return'T'}
 function advice(label,week,explicitType){const zone=inferZone(label),base=zonePace(zone),a=adaptive(zone),center=base+a.seconds,p=profile(),runType=explicitType||(zone==='T'||zone==='M'?'tempo':'interval');let schemaPace=null;try{if(p.goalType==='time'&&window.SchemaPaceEngine)schemaPace=SchemaPaceEngine.createSchemaPace(Number(p.distanceKm),p.targetTime,week,runType)}catch(e){}return{zone,runType,base,correction:a.seconds,low:center-5,high:center+5,text:`${pace(center-5)}–${pace(center+5)}/km`,source:a.source,schemaPace,schemaText:schemaPace?.label||''}}
 function phase(w,total){const r=w/total;if(r<=.25)return'Basis';if(r<=.67)return'Opbouw';if(r<=.9)return'Piek';return'Taper'}
-function workout(w,p=profile()){const g=goal(p),a=g==='fiveK'||g==='first5k'?'fiveK':g==='tenK'||g==='tenKFinish'?'tenK':g==='half'?'half':g==='marathon'?'marathon':g==='trail50'||g==='ultra'?'trail':'fitness',arr=lib[a],idx=Math.min(arr.length-1,Math.floor((w-1)*arr.length/(p.weeks||12))),item=arr[idx],ad=advice(item[0],w);return{label:`${item[0]} @ ${ad.text}`,raw:item[0],zone:item[1],advice:ad,phase:phase(w,p.weeks||12)}}
+function legacyWorkout(w,p=profile()){const g=goal(p),a=g==='fiveK'||g==='first5k'?'fiveK':g==='tenK'||g==='tenKFinish'?'tenK':g==='half'?'half':g==='marathon'?'marathon':g==='trail50'||g==='ultra'?'trail':'fitness',arr=lib[a],idx=Math.min(arr.length-1,Math.floor((w-1)*arr.length/(p.weeks||12))),item=arr[idx],ad=advice(item[0],w);return{label:`${item[0]} @ ${ad.text}`,raw:item[0],zone:item[1],advice:ad,phase:phase(w,p.weeks||12)}}
+function workout(w,runType,p=profile()){
+ if((runType==='interval'||runType==='tempo')&&window.SchemaPaceEngine&&p.goalType==='time'){
+  try{const item=SchemaPaceEngine.generateQualityWorkouts(Number(p.distanceKm),p.targetTime)[w-1]?.[runType];if(item){const ad=advice(item.title,w,runType);return{label:`${item.title} @ ${ad.text}`,raw:item.title,runType,zone:runType==='interval'?'I':'T',schemaPace:item.schemaPace,advice:ad,phase:phase(w,p.weeks||12)}}}catch(e){}
+ }
+ return legacyWorkout(w,p)
+}
 function install(){const old=window.RTS40ProfilePlan;if(!old||old.__adaptive)return setTimeout(install,50);const oldPlan=old.plan.bind(old);old.plan=function(w){const p=profile(),plan=oldPlan(w),wo=workout(w,p);return plan.map(day=>day.map(x=>/×|tempo|interval|stevig|@/i.test(String(x))?wo.label:x))};old.__adaptive=true;old.engine={goal,workout,advice,goals:GOALS}}
 window.RTYGPlanEngine={GOALS,goal,workout,advice,inferZone,phase,adaptive,install};install();
 })();
