@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const ADMIN='fjwhteunissen@gmail.com', TABLE='exercise_videos';
-let exerciseConfig={};let customExercises=[];let videoChoices={};const categories={kracht:'Kracht',core:'Core',plyometrisch:'Plyometrisch',thuis:'Thuis training'};
+let exerciseConfig={};let customExercises=[];let videoChoices={};const categories={kracht:'Kracht',plyometrisch:'Plyometrisch',thuis:'Thuis training'};
 window.RTYGExerciseSettings={videoCount:(category)=>Math.max(0,Number(exerciseConfig[category]?.video_count)||0),count:(category,fallback)=>{const raw=exerciseConfig[category]?.suggestion_count;const n=Number(raw);return raw!==null&&raw!==undefined&&Number.isInteger(n)&&n>=0?n:fallback},allowed:(category,items)=>{const enabled=exerciseConfig[category]?.enabled;if(!Array.isArray(enabled))return items;return items.filter(x=>enabled.includes(x.name))},mode:()=>exerciseConfig.media_mode||'both'};
 let rows=[], ready=false, isAdmin=false, dialog=null;
 const goalTypes=['fitness','distance','time'], exerciseTypes=['duurloop','interval','tempoloop','kracht','plyometrisch','wandelen','fietsen','anders'];let requirements={fitness:[],distance:[],time:[]};
