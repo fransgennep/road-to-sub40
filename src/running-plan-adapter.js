@@ -192,3 +192,30 @@ function patchAll(){document.querySelectorAll('select').forEach(patchSelect)}
 document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')patchSelect(e.target)},true);
 const observer=new MutationObserver(patchAll);observer.observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',patchAll);
 })();
+
+(()=>{'use strict';
+const ADMIN='fjwhteunissen@gmail.com';
+const client=()=>window.roadToSub40Supabase?.client;
+function ensureButtons(){
+ const profile=document.getElementById('profileBtn');if(!profile)return;
+ let logout=document.getElementById('sbLogout');if(!logout){logout=document.createElement('button');logout.id='sbLogout';logout.type='button';logout.textContent='Uitloggen';profile.after(logout)}
+ let admin=document.getElementById('adminBtn');if(!admin){admin=document.createElement('button');admin.id='adminBtn';admin.type='button';admin.textContent='⚙️ Admin';profile.before(admin)}
+ admin.hidden=true;
+ return {profile,logout,admin}
+}
+function layout(){const b=ensureButtons();if(!b)return;Object.assign(b.profile.style,{position:'fixed',top:'12px',right:'100px',zIndex:'10002'});Object.assign(b.logout.style,{position:'fixed',top:'12px',right:'10px',zIndex:'10002'});Object.assign(b.admin.style,{position:'fixed',top:'12px',right:'194px',zIndex:'10002'})}
+function showApp(){document.querySelectorAll('#app,.app,.shell,main').forEach(x=>x.style.removeProperty('display'));document.body.dataset.authReady='true'}
+async function restoreAuth(){
+ const b=ensureButtons();if(!b)return;
+ if(!client()){console.error('Supabase client ontbreekt');showApp();return}
+ try{
+  const {data,error}=await client().auth.getSession();if(error)throw error;const session=data?.session;
+  if(!session){showApp();b.logout.hidden=true;b.admin.hidden=true;return}
+  b.logout.hidden=false;b.admin.hidden=session.user?.email?.toLowerCase()!==ADMIN;
+  b.logout.onclick=async()=>{b.logout.disabled=true;try{await window.RTS40Sync?.uploadNow?.();await client().auth.signOut()}catch(e){console.error(e)}finally{location.reload()}};
+  if(!b.admin.hidden&&!b.admin.dataset.bound){b.admin.dataset.bound='1';b.admin.addEventListener('click',()=>{if(typeof window.RTYGOpenAdmin==='function')window.RTYGOpenAdmin();else document.querySelector('.rtyg-admin-overlay')?.removeAttribute('hidden')})}
+  showApp();
+ }catch(e){console.error('Auth herstel mislukt',e);showApp()}
+}
+window.addEventListener('load',()=>{layout();restoreAuth()});window.addEventListener('resize',layout);
+})();
