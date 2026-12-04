@@ -97,3 +97,5 @@ body:before{content:"";position:fixed;inset:0 0 auto;height:290px;background:lin
 .tempoFeedback .tempoRating button.active[data-status="orange"]{background:#fff2dc!important;border-color:#ed9a35!important;color:#925d0b!important}
 .tempoFeedback .tempoRating button.active[data-status="red"]{background:#fdebee!important;border-color:#d45b68!important;color:#9d3240!important}
 @media(max-width:600px){.tempoFeedback .tempoRating{grid-template-columns:1fr}}
+
+.extraChoice{display:flex;flex-wrap:wrap;gap:10px}.extraLibrary{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0}.extraLibrary select{margin:0}

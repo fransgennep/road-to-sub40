@@ -103,3 +103,5 @@
   .pg-card .pg-running-grid>.field>.fieldHelp{min-height:0}
   .pg-running-grid>.field:not(:has(.fieldHelp))::after{display:none}
 }
+
+.pg-day{grid-template-columns:120px minmax(0,1fr)!important}.rtyg-generating{position:fixed;inset:0;z-index:30000;background:#07111ed9;display:grid;place-items:center;padding:20px}.rtyg-generating-card{width:min(420px,100%);background:#fff;color:#17324a;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0007}.rtyg-progress{height:12px;background:#dbe7ef;border-radius:999px;overflow:hidden}.rtyg-progress span{display:block;width:5%;height:100%;background:#15b879;transition:width .18s}.rtyg-generating-card p{margin-bottom:0;color:#667d90}
