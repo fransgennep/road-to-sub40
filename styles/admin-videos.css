@@ -14,3 +14,7 @@
 .rtyg-admin-panel .rtyg-admin-body>section:first-of-type fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}.rtyg-admin-panel .rtyg-admin-body>section:first-of-type fieldset button{grid-column:1/-1}.rtyg-admin-form textarea{min-height:85px;padding:10px;border-radius:8px}.rtyg-admin-form input{padding:10px;border-radius:8px}
 
 .rtyg-running-admin .rtyg-admin-checkbox{display:flex!important;gap:10px;align-items:center;padding:6px 0}.rtyg-running-admin .rtyg-admin-checkbox input{width:18px!important;height:18px!important;flex:0 0 18px!important}
+
+.rtyg-running-group{border:1px solid #64748b;border-radius:12px;padding:12px;margin:14px 0}.rtyg-running-group legend{font-weight:800;padding:0 8px}.rtyg-running-entry{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid #334155;cursor:pointer}.rtyg-running-entry input{width:18px;height:18px;flex:0 0 18px;margin-top:4px}.rtyg-running-entry span{display:flex;flex-direction:column;gap:3px;min-width:0}.rtyg-running-entry small{color:#cbd5e1}.rtyg-running-group>button{margin-top:12px}
+
+.rtyg-running-generation{display:flex;align-items:center;gap:4px;font-size:12px;margin-left:auto}.rtyg-running-generation input{width:16px;height:16px}
