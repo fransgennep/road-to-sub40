@@ -65,12 +65,13 @@
     return 1000 / velocity * 60;
   }
 
-  function paceRange(distanceKm, goalTime, runType, week) {
+  function intervalDistanceMeters(title){const t=String(title||'').toLowerCase().replace(',','.');let m=t.match(/x\s*(\d+(?:\.\d+)?)\s*km/);if(m)return Number(m[1])*1000;m=t.match(/x\s*(\d+)\s*m\b/);return m?Number(m[1]):0}function intervalFraction(title){const m=intervalDistanceMeters(title);if(!m)return .985;if(m<=400)return 1.08;if(m<=800)return 1.01;if(m<=1200)return .985;if(m<=2000)return .94;return .90}
+  function paceRange(distanceKm, goalTime, runType, week, workoutTitle) {
     const vdot = vdotFromGoal(distanceKm, goalTime);
     const racePace = parseTime(goalTime) / distanceKm;
     const taper = week === GOAL_MATRIX[distanceKm].weeks;
     let center;
-    if (runType === 'interval') center = paceAtVdotFraction(vdot, taper ? 0.96 : 0.985);
+    if (runType === 'interval') center = paceAtVdotFraction(vdot, taper ? Math.min(.96,intervalFraction(workoutTitle)) : intervalFraction(workoutTitle));
     else if (distanceKm === 42.2 && week >= 6 && week <= 11) center = racePace;
     else if (distanceKm === 21.1 && week >= 9 && week <= 10) center = racePace;
     else center = paceAtVdotFraction(vdot, taper ? 0.84 : 0.86);
@@ -92,12 +93,12 @@
 
       function validateWeeklyPlan(weeks) { return {ok:true}; }
 
-  function createSchemaPace(distanceKm, goalTime, week, runType) {
+  function createSchemaPace(distanceKm, goalTime, week, runType, workoutTitle) {
     const valid = validateGoal(distanceKm, goalTime);
     if (!valid.ok) throw new Error(valid.message);
     if (!['interval','tempo'].includes(runType)) return null;
     if (week < 1 || week > valid.weeks) throw new Error('Week valt buiten de programmaduur.');
-    const range = paceRange(distanceKm, goalTime, runType, week);
+    const range = paceRange(distanceKm, goalTime, runType, week, workoutTitle);
     return Object.freeze({
       fastSecondsPerKm: range.fast,
       slowSecondsPerKm: range.slow,
@@ -116,11 +117,11 @@
       const week = i + 1;
       return {
         week,
-        interval: { title: WORKOUTS[distanceKm].interval[i], runType: 'interval', schemaPace: createSchemaPace(distanceKm, goalTime, week, 'interval') },
-        tempo: { title: WORKOUTS[distanceKm].tempo[i], runType: 'tempo', schemaPace: createSchemaPace(distanceKm, goalTime, week, 'tempo') }
+        interval: { title: WORKOUTS[distanceKm].interval[i], runType: 'interval', schemaPace: createSchemaPace(distanceKm, goalTime, week, 'interval', WORKOUTS[distanceKm].interval[i]) },
+        tempo: { title: WORKOUTS[distanceKm].tempo[i], runType: 'tempo', schemaPace: createSchemaPace(distanceKm, goalTime, week, 'tempo', WORKOUTS[distanceKm].tempo[i]) }
       };
     });
   }
 
-  global.SchemaPaceEngine = { GOAL_MATRIX, WORKOUTS, parseTime, formatPace, vdotFromGoal, validateGoal, validateWeeklyPlan, createSchemaPace, generateQualityWorkouts };
+  global.SchemaPaceEngine = { GOAL_MATRIX, WORKOUTS, parseTime, formatPace, intervalDistanceMeters, intervalFraction, vdotFromGoal, validateGoal, validateWeeklyPlan, createSchemaPace, generateQualityWorkouts };
 })(window);

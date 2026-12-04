@@ -1,2 +1,2 @@
-/* Functionality consolidated in running-plan-adapter.js. */
+/* Consolidated in running-library.js. */
 (()=>{'use strict';})();
