@@ -174,3 +174,21 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{const card=e.target.closest('.rtyg-extra-generated');if(!card||e.target.type!=='checkbox')return;const all=read(),item=all.find(x=>x.id===card.dataset.id);if(item){item.done=e.target.checked;write(all)} });
 const observer=new MutationObserver(()=>{patchPlanning();simplifyVideoForm();renderExtras()});observer.observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',()=>{patchPlanning();simplifyVideoForm();renderExtras()});
 })();
+
+(()=>{'use strict';
+const LEGACY=new Set(['kracht_leg_core','kracht_chest_arm']);
+function patchSelect(select){
+ if(!select||select.tagName!=='SELECT')return;
+ let strength=[...select.options].filter(o=>LEGACY.has(o.value)||/^Kracht (leg-core|chest-arm)$/i.test(o.textContent.trim()));
+ if(!strength.length&&!select.querySelector('option[value="kracht"]'))return;
+ const selected=strength.some(o=>o.selected)||select.value==='kracht';
+ strength.forEach(o=>o.remove());
+ let option=select.querySelector('option[value="kracht"]');
+ if(!option){option=document.createElement('option');option.value='kracht';option.textContent='Kracht';const plyo=[...select.options].find(o=>/plyometr/i.test(o.textContent));if(plyo)select.insertBefore(option,plyo);else select.append(option)}
+ if(selected)select.value='kracht';
+}
+function patchAll(){document.querySelectorAll('select').forEach(patchSelect)}
+// Normalize legacy strength choices before profile save so new profiles store one canonical type.
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')patchSelect(e.target)},true);
+const observer=new MutationObserver(patchAll);observer.observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',patchAll);
+})();
