@@ -12,3 +12,5 @@
 .rtyg-video-exercise{border:1px solid #2563eb}.rtyg-video-exercise button{background:#2563eb;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
 
 .rtyg-admin-panel .rtyg-admin-body>section:first-of-type fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}.rtyg-admin-panel .rtyg-admin-body>section:first-of-type fieldset button{grid-column:1/-1}.rtyg-admin-form textarea{min-height:85px;padding:10px;border-radius:8px}.rtyg-admin-form input{padding:10px;border-radius:8px}
+
+.rtyg-running-admin .rtyg-admin-checkbox{display:flex!important;gap:10px;align-items:center;padding:6px 0}.rtyg-running-admin .rtyg-admin-checkbox input{width:18px!important;height:18px!important;flex:0 0 18px!important}
