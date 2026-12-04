@@ -162,7 +162,7 @@ const PLYO_EXERCISES=[
 {name:'Low hurdle hops',dose:'4 × 5 sprongen',img:'plyo-hurdle-hops.png',desc:'Spring kort en ritmisch over lage obstakels met minimale grondcontacttijd.'}
 ];
 function plyoSuggestions(w,d){let start=((w-1)*3+d*2)%PLYO_EXERCISES.length;return [0,1,3,5].map(i=>PLYO_EXERCISES[(start+i)%PLYO_EXERCISES.length])}
-function plyoTrainingBox(w,d){let list=plyoSuggestions(w,d);return `<div class="hint">Plyometrisch · 4 oefeningen · variatie per week</div><div class="strengthSuggestions">${list.map((x,i)=>`<article class="exerciseGuide"><img src="${x.img}" alt="${x.name}" loading="lazy"><div class="exerciseGuideBody"><div class="exerciseGuideTop"><div><span class="exerciseNumber">${i+1}</span><h4>${x.name}</h4></div><b>${x.dose}</b></div><p>${x.desc}</p></div></article>`).join('')}</div>`}
+function plyoTrainingBox(w,d){let list=plyoSuggestions(w,d);return `<div class="hint">Plyometrisch · 4 oefeningen · variatie per week</div><div class="strengthSuggestions">${list.map((x,i)=>`<article class="exerciseGuide"><img src="${x.img}" alt="${x.name}" loading="lazy"><div class="exerciseGuideBody"><div class="exerciseGuideTop"><div><span class="exerciseNumber">${i+1}</span><h4>${x.name}</h4></div><b>${x.dose}</b></div><p>${x.desc}</p></div></article>`).join('')}</div>${window.RTYGVideoLibrary?.renderSection('plyometrisch')||''}`}
 const HOME_EXERCISES=[
 {name:'Dribbelen op de plaats',dose:'3 × 60 seconden',img:'home-dribble.png',desc:'Loop licht op de plaats, houd de passen kort en beweeg de armen ontspannen mee.'},
 {name:'Squat zonder gewicht',dose:'3 × 12–15',img:'home-squat.png',desc:'Zak gecontroleerd met de heupen naar achteren en houd knieën in de richting van de tenen.'},

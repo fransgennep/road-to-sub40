@@ -29,6 +29,6 @@ function workout(w,runType,p=profile()){
  }
  return legacyWorkout(w,p)
 }
-function install(){const old=window.RTS40ProfilePlan;if(!old||old.__adaptive)return setTimeout(install,50);const oldPlan=old.plan.bind(old);old.plan=function(w){const p=profile(),plan=oldPlan(w),wo=workout(w,p);return plan.map(day=>day.map(x=>/×|tempo|interval|stevig|@/i.test(String(x))?wo.label:x))};old.__adaptive=true;old.engine={goal,workout,advice,goals:GOALS}}
+function install(){const old=window.RTS40ProfilePlan;if(!old||old.__adaptive)return setTimeout(install,50);const oldPlan=old.plan.bind(old);old.plan=function(w){const p=profile(),plan=oldPlan(w),schedule=window.RTS40ProfilePlan?.schedule?.()||[];return plan.map((day,d)=>day.map((x,i)=>{const type=schedule[d]?.[i];if(type!=='interval'&&type!=='tempoloop')return x;return workout(w,type==='interval'?'interval':'tempo',p).label}))};old.__adaptive=true;old.engine={goal,workout,advice,goals:GOALS}}
 window.RTYGPlanEngine={GOALS,goal,workout,advice,inferZone,phase,adaptive,install};install();
 })();
