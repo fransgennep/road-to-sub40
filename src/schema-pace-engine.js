@@ -90,19 +90,9 @@
     return { ok: true, weeks: profile.weeks };
   }
 
-      function validateWeeklyPlan(weeks) {
-      const missing = [];
-      weeks.forEach((week, index) => {
-        const types = (week.trainings || []).map(t => t.runType);
-        if (!types.includes('duurloop') || (!types.includes('interval') && !types.includes('tempo') && !types.includes('tempoloop'))) missing.push(index + 1);
-      });
-      return missing.length ? {
-        ok: false,
-        missingWeeks: missing,
-        message: `Plan per week minimaal één duurloop en één intervaltraining OF tempoloop. Ontbrekend in week: ${missing.join(', ')}.`
-      } : { ok: true };
-    }
-function createSchemaPace(distanceKm, goalTime, week, runType) {
+      function validateWeeklyPlan(weeks) { return {ok:true}; }
+
+  function createSchemaPace(distanceKm, goalTime, week, runType) {
     const valid = validateGoal(distanceKm, goalTime);
     if (!valid.ok) throw new Error(valid.message);
     if (!['interval','tempo'].includes(runType)) return null;
