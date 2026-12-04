@@ -8,3 +8,5 @@
 .rtyg-running-admin{border-top:1px solid #64748b;margin-top:22px;padding-top:12px}.rtyg-running-admin select{padding:10px;margin:8px 0;max-width:100%}.rtyg-running-admin .rtyg-admin-row{gap:8px}.rtyg-running-admin input{max-width:100%}
 
 .rtyg-admin-panel .rtyg-admin-field input[type=number]{max-width:130px}.rtyg-video-exercise button{padding:10px 16px;border-radius:8px;background:#2563eb;color:white}.rtyg-admin-panel fieldset h4{margin:16px 0 6px}
+
+.rtyg-video-exercise{border:1px solid #2563eb}.rtyg-video-exercise button{background:#2563eb;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
