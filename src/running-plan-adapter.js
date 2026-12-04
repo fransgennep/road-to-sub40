@@ -116,3 +116,61 @@ document.addEventListener('click',e=>{
 let busy=false;const observer=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{patch();busy=false})});observer.observe(document.documentElement,{subtree:true,childList:true});
 window.addEventListener('load',patch);document.addEventListener('change',e=>{if(e.target.matches('.weekSelect'))setTimeout(patch,0)});
 })();
+
+(()=>{'use strict';
+const client=()=>window.roadToSub40Supabase?.client;
+const week=()=>Number(document.querySelector('.weekSelect')?.value)||1;
+const day=()=>[...document.querySelectorAll('.weekDay')].findIndex(x=>x.classList.contains('active'));
+const key=()=>`rtyg.extraPlanned.v1.${week()}.${day()}`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[c]));
+const read=()=>{try{return JSON.parse(localStorage.getItem(key())||'[]')}catch{return[]}};
+const write=v=>localStorage.setItem(key(),JSON.stringify(v));
+const style=document.createElement('style');style.textContent=`
+.pg-day select:nth-of-type(2),[name^="b"]{display:none!important}
+.rtyg-extra-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rtyg-extra-library-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.rtyg-extra-library-form select,.rtyg-extra-library-form button{padding:10px;border-radius:9px}.rtyg-extra-generated{margin-top:12px;border:1px solid #93c5fd;border-radius:14px;padding:12px;background:#eff6ff}.rtyg-extra-generated header{display:flex;justify-content:space-between;gap:8px;align-items:center}.rtyg-extra-generated button{padding:7px 10px;border-radius:8px}.rtyg-extra-generated iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:10px}
+`;document.head.append(style);
+function patchPlanning(){
+ const f=document.getElementById('pgForm');if(!f)return;
+ for(let i=0;i<7;i++){const b=f.elements['b'+i];if(b){b.value='';const host=b.closest('label,.field,div');if(host)host.style.display='none'}}
+ const note=[...f.querySelectorAll('p,small')].find(x=>/maximaal twee activiteiten/i.test(x.textContent||''));if(note)note.textContent='Kies per dag één geplande activiteit.';
+ if(!f.dataset.singleActivity){f.dataset.singleActivity='1';f.addEventListener('submit',()=>{for(let i=0;i<7;i++)if(f.elements['b'+i])f.elements['b'+i].value=''},true)}
+}
+function simplifyVideoForm(){
+ document.querySelectorAll('.rtyg-admin-form').forEach(form=>{
+  const labels=[...form.querySelectorAll('label')];
+  labels.forEach(l=>{const text=(l.childNodes[0]?.textContent||l.textContent||'').trim().toLowerCase();if(text.startsWith('oefening')||text.startsWith('omschrijving')){const input=l.querySelector('input,textarea');if(input)input.value='';l.remove()}})
+ })
+}
+function categoryFromLegend(text){text=text.toLowerCase();if(text.includes('plyometr'))return'plyometrisch';if(text.includes('thuis'))return'thuis';if(text.includes('kracht'))return'kracht';if(text.includes('core'))return'kracht';return''}
+async function saveExerciseSettings(button){
+ const fieldset=button.closest('fieldset');if(!fieldset||!client())return false;const category=categoryFromLegend(fieldset.querySelector('legend')?.textContent||'');if(!category)return false;
+ const labels=[...fieldset.querySelectorAll('label')],numberInputs=labels.flatMap(l=>[...l.querySelectorAll('input[type=number]')]);if(numberInputs.length<2)return false;
+ const count=Number(numberInputs[0].value),videoCount=Number(numberInputs[1].value);const selected=labels.filter(l=>l.querySelector('input[type=checkbox]:checked')).map(l=>l.textContent.trim()).filter(Boolean);
+ if(!Number.isInteger(count)||count<0||count>selected.length){alert(`Aantal oefeningen moet tussen 0 en ${selected.length} liggen.`);return true}
+ const videoCategory=category==='thuis'?'thuis':category==='plyometrisch'?'plyometrisch':'kracht';const {count:available,error:videoError}=await client().from('exercise_videos').select('*',{count:'exact',head:true}).eq('category',videoCategory).eq('active',true);if(videoError){alert(videoError.message);return true}
+ if(!Number.isInteger(videoCount)||videoCount<0||videoCount>(available||0)){alert(`Aantal video's moet tussen 0 en ${available||0} liggen.`);return true}
+ if(count===0&&videoCount===0){alert('Kies minimaal één oefening of één video.');return true}
+ button.disabled=true;const {error}=await client().from('exercise_settings').upsert({category,enabled:selected,suggestion_count:count,video_count:videoCount},{onConflict:'category'});button.disabled=false;if(error)alert(error.message);else alert('Oefeningen en video-aantal opgeslagen.');return true
+}
+function parseVideoId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.pathname.includes('/shorts/'))return u.pathname.split('/')[2];return u.searchParams.get('v')||''}catch{return''}}
+async function createPlanned(type){
+ let item={id:crypto.randomUUID(),type,done:false,title:type};const w=week(),d=day();
+ if(['interval','tempo','duurloop'].includes(type)){const pool=window.RTYGRunningSelection?.cache?.[type]||[];if(!pool.length){alert(`Geen actieve ${type}-training beschikbaar.`);return}const r=pool[(w*7+d)%pool.length],advice=window.RTYGPlanEngine?.advice?.(r.title,w,type)||{};item={...item,title:r.title,details:[advice.schemaText&&`Schematempo: ${advice.schemaText}/km`,advice.text&&`Persoonlijk richttempo: ${advice.text}/km`,r.recovery&&`Herstel: ${r.recovery} min`].filter(Boolean).join(' · ')} }
+ else if(['plyometrisch','kracht','thuis'].includes(type)){const {data,error}=await client().from('exercise_videos').select('id,title,youtube_url').eq('category',type).eq('active',true);if(error){alert(error.message);return}if(!data?.length){alert(`Er is nog geen actieve video voor ${type}.`);return}const v=data[(w*7+d)%data.length];item={...item,title:v.title,videoId:parseVideoId(v.youtube_url),details:`Extra ${type}-video`}}
+ const all=read();all.push(item);write(all);renderExtras()
+}
+function renderExtras(){
+ const training=document.querySelector('.dayDetail');if(!training)return;let host=training.querySelector('.rtyg-extra-planner');if(!host){host=document.createElement('section');host.className='rtyg-extra-planner';const existing=[...training.querySelectorAll('button')].find(b=>/activiteit toevoegen/i.test(b.textContent||''));const anchor=existing?.closest('section,article,div')||training;anchor.after(host)}
+ const items=read();host.innerHTML=`<div class="rtyg-extra-picker"><button type="button" data-rtyg-extra="library">Activiteit plannen / ophalen</button><button type="button" data-rtyg-extra="manual">Zelf invoeren</button></div><div class="rtyg-extra-form-host"></div><div>${items.map(x=>`<article class="rtyg-extra-generated" data-id="${x.id}"><header><label><input type="checkbox" ${x.done?'checked':''}> <b>${esc(x.title)}</b></label><button type="button" data-remove>Verwijderen</button></header>${x.details?`<p>${esc(x.details)}</p>`:''}${x.videoId?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(x.videoId)}" title="${esc(x.title)}" allowfullscreen></iframe>`:''}</article>`).join('')}</div>`;
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.textContent.trim()==='Oefeningen opslaan'){if(await saveExerciseSettings(b)){e.preventDefault();e.stopImmediatePropagation()}return}
+ if(b.dataset.rtygExtra==='manual'){const existing=[...document.querySelectorAll('.dayDetail button')].find(x=>/activiteit toevoegen/i.test(x.textContent||''));if(existing)existing.click();return}
+ if(b.dataset.rtygExtra==='library'){const h=b.closest('.rtyg-extra-planner').querySelector('.rtyg-extra-form-host');h.innerHTML=`<div class="rtyg-extra-library-form"><select><option value="interval">Interval</option><option value="tempo">Tempo</option><option value="duurloop">Duurloop</option><option value="plyometrisch">Plyometrisch</option><option value="kracht">Kracht</option><option value="thuis">Thuis</option></select><button type="button" data-fetch>Ophalen</button></div>`;return}
+ if(b.dataset.fetch!==undefined){const select=b.parentElement.querySelector('select');await createPlanned(select.value);return}
+ if(b.dataset.remove!==undefined){const card=b.closest('[data-id]'),all=read().filter(x=>x.id!==card.dataset.id);write(all);renderExtras()}
+},true);
+document.addEventListener('change',e=>{const card=e.target.closest('.rtyg-extra-generated');if(!card||e.target.type!=='checkbox')return;const all=read(),item=all.find(x=>x.id===card.dataset.id);if(item){item.done=e.target.checked;write(all)} });
+const observer=new MutationObserver(()=>{patchPlanning();simplifyVideoForm();renderExtras()});observer.observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',()=>{patchPlanning();simplifyVideoForm();renderExtras()});
+})();
