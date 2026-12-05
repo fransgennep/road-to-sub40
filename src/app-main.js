@@ -189,7 +189,38 @@ function trainingResultBox(w,d){let v=get(resultKey(w,d),{rating:'',note:'',save
 function editTrainingResult(w,d){let v=get(resultKey(w,d),{});v.saved=false;set(resultKey(w,d),v);renderTraining()}
 function setResultStatus(w,d,rating){let v=get(resultKey(w,d),{});v.rating=rating;set(resultKey(w,d),v);renderTraining()}
 function saveTrainingResult(w,d){let v=get(resultKey(w,d),{});if(!v.rating)return alert('Kies eerst groen, oranje of rood.');v.note=document.querySelector('#resultNote')?.value.trim()||'';v.saved=true;set(resultKey(w,d),v);set(`act-${w}-${d}-0`,true);renderTraining()}
-function showExtraLibrary(w){const host=document.querySelector('#weekly-extra-library');if(!host)return;host.innerHTML='<div class="extraLibrary"><select id="extraLibraryType"><option value="interval">Interval</option><option value="tempo">Tempo</option><option value="duurloop">Duurloop</option><option value="kracht">Kracht</option><option value="plyometrisch">Plyometrisch</option><option value="thuis">Thuis</option></select><button class="primary" onclick="addExtraFromLibrary('+w+')">Ophalen</button></div>'}async function addExtraFromLibrary(w){const type=document.querySelector('#extraLibraryType')?.value;if(!type)return;let name='',note='';if(['interval','tempo','duurloop'].includes(type)){const pool=window.RTYGRunningSelection?.cache?.[type]||[];if(!pool.length)return alert('Geen actieve training in deze categorie.');const item=pool[(w-1)%pool.length],a=window.RTYGPlanEngine?.advice?.(item.title,w,type)||{};name=item.title;note=[a.schemaText&&'Schematempo: '+a.schemaText,a.text&&'Persoonlijk richttempo: '+a.text,item.recovery&&'Herstel: '+item.recovery+' min'].filter(Boolean).join(' · ')}else{name=type==='kracht'?'Kracht':type==='plyometrisch'?'Plyometrisch':'Thuis training';note='Training opgehaald uit de actieve '+name+'-bibliotheek.'}const k='weekly-extra-'+w,a=get(k,[]);a.push({name,note,libraryType:type});set(k,a);renderTraining()}
+function showExtraLibrary(w){
+ const host=document.querySelector('#weekly-extra-library');if(!host)return;
+ const categories=window.RTYGCategories?.all?.()||[];
+ host.innerHTML='<div class="extraLibrary"><select id="extraLibraryType">'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</select><button class="primary" onclick="addExtraFromLibrary('+w+')">Ophalen</button></div>';
+}
+function extraLibraryItems(type){
+ if(['interval','tempoloop','duurloop'].includes(type)){
+  const key=type==='tempoloop'?'tempo':type;
+  return (window.RTYGRunningSelection?.cache?.[key]||[]).filter(x=>x.active!==false).map(x=>({name:x.title,note:x.description||'',item:x,kind:'running',key}));
+ }
+ if(['wandelen','fietsen'].includes(type))return (window.RTYGActivityVariants?.enabled(type)||[]).map(x=>({name:x.name,note:x.description||'',kind:'activity'}));
+ const catalog=window.RTYGExerciseCatalog||{};
+ const pictures=type==='kracht'?[...(catalog['leg-core']||[]),...(catalog['chest-arm']||[]),...(catalog.core||[])]:catalog[type]||[];
+ const custom=(window.RTYGCustomExercises||[]).filter(x=>x.category===type&&x.active!==false);
+ const allowed=window.RTYGExerciseSettings?.allowed(type,[...pictures,...custom])||[...pictures,...custom];
+ const videos=(window.RTYGVideoLibrary?.selected(type)||[]).map(x=>({name:x.title,note:'▶ Video',kind:'video',id:x.id}));
+ return [...allowed.map(x=>({name:x.name,note:x.desc||x.description||'',kind:'exercise'})),...videos];
+}
+async function addExtraFromLibrary(w){
+ const type=document.querySelector('#extraLibraryType')?.value;if(!type)return;
+ const pool=extraLibraryItems(type);if(!pool.length){alert('Geen goedgekeurde trainingen of oefeningen in deze categorie.');return}
+ // A stable selection for this saved extra activity, with no changes on refresh.
+ const k='weekly-extra-'+w,existing=get(k,[]);const seed=(w*73856093+existing.length*19349663+type.length*83492791)>>>0;
+ const selected=pool[seed%pool.length];const category=window.RTYGCategories?.label(type)||type;
+ let note=selected.note||'';
+ if(selected.kind==='running'){
+  const advice=window.RTYGPlanEngine?.advice?.(selected.name,w,selected.key)||{};
+  note=[advice.schemaText&&'Schematempo: '+advice.schemaText,advice.text&&'Persoonlijk richttempo: '+advice.text,selected.item.recovery&&'Herstel: '+selected.item.recovery+' min',note].filter(Boolean).join(' · ');
+ }
+ existing.push({name:category,note:selected.name+(note?' · '+note:''),libraryType:type,libraryItem:selected.name,libraryKind:selected.kind});
+ set(k,existing);renderTraining();
+}
 function saveWeeklyExtra(w){let name=document.querySelector('#weekly-extra-name').value.trim();if(!name)return;let k=`weekly-extra-${w}`,a=get(k,[]);a.push({name,note:document.querySelector('#weekly-extra-note').value.trim()});set(k,a);renderTraining()}
 function strengthNote(x,w,d,i){return `<div class="log"><div class="logtop"><div><b>🏋️ ${esc(x.exercise)}</b><div class="details">${x.sets.length} sets · ${esc(x.note)}</div></div><button class="danger" onclick="removeItem('str-${w}-${d}',${i});renderTraining()">×</button></div><ol class="sets">${x.sets.map((s,j)=>`<li>Set ${j+1}: ${s.reps} herhalingen × ${s.weight} kg</li>`).join('')}</ol></div>`}
 function strengthForm(w,d){return `<button class="linkbtn" onclick="toggle('strform-${d}')">＋ Krachtoefening toevoegen</button><div class="form" id="strform-${d}"><div class="grid2"><input id="ex-${d}" placeholder="Oefening, bijv. Squat"><select id="sc-${d}" onchange="drawSets(${d})">${[1,2,3,4,5,6].map(n=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></div><div class="hint">Aantal sets</div><div id="sets-${d}"></div><textarea id="sn-${d}" placeholder="Notitie, bijv. techniek voelde goed"></textarea><button class="primary" onclick="saveStrength(${w},${d})">Oefening opslaan</button></div>`}
