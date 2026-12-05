@@ -24,3 +24,8 @@
 .rtyg-admin-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.rtyg-variation-chooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}.rtyg-variation-chooser button{background:#233b5a}.rtyg-variation-chooser button.active{background:#15b879;color:#04150d}@media(min-width:760px){.rtyg-variation-chooser{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .rtyg-admin-body>[data-admin-module][hidden]{display:none!important}.rtyg-admin-videos-section{margin:0!important;padding:0!important;border:0!important}.rtyg-admin-videos-section[hidden]{display:none!important}
+
+/* Keep required-category checkboxes compact while keeping the save button full width. */
+.rtyg-required-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.rtyg-required-grid legend,.rtyg-required-grid > button{grid-column:1/-1}
+@media(max-width:420px){.rtyg-required-grid{grid-template-columns:1fr}}
