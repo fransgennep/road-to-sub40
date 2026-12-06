@@ -40,7 +40,7 @@
           <div class="pg-grid">
             <label class="field">Naam van doel<input name="raceTitle" type="text"></label>
             <label class="field">Startdatum<input name="startDate" type="date"></label>
-            <label class="field">Trainingsdoel<select name="goalType"><option value="fitness">Fitter worden</option><option value="finish">Afstand afleggen</option><option value="time">Afstand + tijdsdoel</option></select></label>
+            <label class="field">Trainingsdoel<select name="goalType"><option value="fitness">Fitter worden</option><option value="finish">Hardloopafstand</option><option value="time">Sneller worden</option></select></label>
             <label class="field">Aantal weken<input name="weeks" type="number" min="6" max="30"></label>
             <label class="field pg-distance">Doelafstand<select name="distanceKm"><option value="5">5 km</option><option value="10">10 km</option><option value="21.1">21,1 km</option><option value="42.2">42,2 km</option></select></label>
             <label class="field pg-time">Tijdsdoel<select name="targetTime"></select><small class="fieldHelp">De doeltijden zijn afgestemd op de gekozen doelafstand.</small></label>
@@ -83,21 +83,19 @@
     hero.style.display='block';
     var pr=document.getElementById('prTimeDisplay'),goal=document.getElementById('goalTimeDisplay'),paceEl=document.getElementById('goalPaceDisplay');
     var labels=hero.querySelectorAll('small');
-    if(p.goalType==='fitness'){
-      if(pr)pr.textContent=p.currentKm?String(p.currentKm)+' km':'START';
-      if(goal)goal.textContent=String(p.weeks);
-      if(paceEl)paceEl.textContent='FIT';
-      if(labels[0])labels[0].textContent='HUIDIGE WEEKOMVANG';
+          var names={fitness:'Fitter worden',finish:'Hardloopafstand',distance:'Hardloopafstand',time:'Sneller worden'};
+      var goalName=names[p.goalType]||'Fitter worden';
+      var total=0,done=0;
+      for(var w=1;w<=Number(p.weeks||12);w++){
+        var days=plan(w);
+        days.forEach(function(acts,d){acts.forEach(function(a,i){if(!a||/^(rust|geen activiteit)/i.test(a))return;total++;try{if(JSON.parse(localStorage.getItem('act-'+w+'-'+d+'-'+i)||'false'))done++}catch(e){}})});
+      }
+      if(pr)pr.textContent=String(done)+' / '+String(total);
+      if(goal)goal.textContent=String(p.weeks||12);
+      if(paceEl)paceEl.textContent=goalName;
+      if(labels[0])labels[0].textContent='ACTIVITEITEN AFGEROND';
       if(labels[1])labels[1].textContent='AANTAL WEKEN';
-      if(labels[2])labels[2].textContent='DOEL';
-    }else{
-      if(pr)pr.textContent=p.pr10k||'--:--';
-      if(goal)goal.textContent=p.goalType==='time'?(p.targetTime||'--:--'):String(p.distanceKm)+' KM';
-      if(paceEl){var sec=p.goalType==='time'?seconds(p.targetTime)/(p.distanceKm||10):0;paceEl.textContent=sec?pace(sec):'FINISH';}
-      if(labels[0])labels[0].textContent='10 KM PR';
-      if(labels[1])labels[1].textContent=p.goalType==='time'?'TIJDSDOEL':'AFSTANDSDOEL';
-      if(labels[2])labels[2].textContent=p.goalType==='time'?'DOELTEMPO / KM':'DOEL';
-    }
+      if(labels[2])labels[2].textContent='MIJN DOEL';
   }
 
   function boot(){var backup=sessionStorage.getItem(BACKUP)||localStorage.getItem(BACKUP);if(!localStorage.getItem(KEY)&&backup)localStorage.setItem(KEY,backup);syncWeeks();updateGoalSummary();if(typeof renderTraining==='function')setTimeout(renderTraining,0);}
